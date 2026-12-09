@@ -37,7 +37,9 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
 - `logos/<id>/`: `mark.svg` and `lockup.svg` (the drawing with "Kilroy" under
   it) in `currentColor` with the product's colour on the two pixels, plus
   `-on-dark` and `-on-light` versions with the colours set, for places where
-  CSS can't reach (an `<img>`, a document). The word "Kilroy" is Geist 700
+  CSS can't reach (an `<img>`, a document). `icon.svg` is the small mark for an app's
+  own bar (24 to 48 px): the head and hands with a thicker line, as the 32 px
+  favicon, in `currentColor` with no tile. The word "Kilroy" is Geist 700
   turned into outlines: the files need no font.
 - `favicons/<id>/`: `favicon.ico` (16, 32 and 48 px), `favicon-16.png`,
   `favicon-32.png`, `favicon.svg` (follows the browser's light or dark mode),
@@ -47,7 +49,7 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
 ## In an app
 
 ```sh
-npm install github:cotepat/kilroy-brand#v0.1.1
+npm install github:cotepat/kilroy-brand#v0.1.2
 ```
 
 ```css
@@ -68,7 +70,7 @@ at every size, and in a 16 px tab it would show the 32 px drawing instead of
 the 16 px close-up that the `.ico` holds. Keep it for places that show the
 icon at 32 px or more.
 
-Pin a tag (`#v0.1.1`), not a branch, so that a change here reaches an app only
+Pin a tag (`#v0.1.2`), not a branch, so that a change here reaches an app only
 when the app upgrades (proposed).
 
 ## The mark

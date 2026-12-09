@@ -68,7 +68,8 @@ const INK_BOTTOM = 676; // where the wordmark's gap starts, in the drawing's uni
 function markBody({ ink, accent, defaultAccent }) {
   const fill = ink ?? 'currentColor';
   const acc = accent ?? `var(--kilroy-accent, ${defaultAccent})`;
-  return `${inkGroup.replaceAll('currentColor', fill)}<g fill="${acc}">${pixels.join('')}</g>`;
+  // (no ids: a page may hold the mark more than once, inline)
+  return `${inkGroup.replace(' id="ink"', '').replaceAll('currentColor', fill)}<g fill="${acc}">${pixels.join('')}</g>`;
 }
 const svg = (vb, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}"${extra}>${HEAD}${body}</svg>\n`;
 
@@ -147,6 +148,13 @@ function appIcon(ink, accent, tile, size, share, extra = 5.8) {
   // the master's lines, `extra` units thicker (the 32 px icon adds 13.6)
   const body = markBody({ ink, accent }).replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${+v + extra}"`);
   return png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}"><rect width="${s}" height="${s}" fill="${tile}"/><g transform="translate(${tx} ${ty}) scale(${sc})">${body}</g></svg>`, size);
+}
+// The small mark for an app's own bar (24 to 48 px): the 32 px favicon's
+// drawing (head and hands, thicker line), no tile, in currentColor with the
+// product's colour on the two pixels
+for (const [id, p] of Object.entries(T.products)) {
+  const body = inner(src32).replace(/ id="(ink|accent)"/g, '').replace(/var\(--kilroy-accent,\s*[^)]+\)/, `var(--kilroy-accent, ${p.accent.dark})`);
+  write(`dist/logos/${id}/icon.svg`, svg(vbOf(src32), body));
 }
 const F = T.favicon;
 for (const [id, p] of Object.entries(T.products)) {
@@ -271,7 +279,7 @@ ${P.map(([id]) => `        <img src="../dist/favicons/${id}/favicon-16.png" widt
 
 <section>
   <h2>Dans une app</h2>
-  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.1
+  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.2
 
 /* CSS */
 @import "@kilroy/brand/kilroy.css";
