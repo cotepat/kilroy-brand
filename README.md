@@ -14,8 +14,8 @@ What was decided, and what is still open, is in [DECISIONS.md](DECISIONS.md).
 ```
 guide/ui-style.md       the UI style guide (moved here from KGF, 2026-12-08)
 tokens/tokens.json      colours, type, radii, spacing, each product's colour
-logos/master/           the mark: the owner's drawing, traced (kilroy-dessin.svg)
-                        and the drawing itself (kilroy-source.png)
+logos/master/           the mark: the owner's drawing in clean vector
+                        (kilroy-dessin.svg) and the drawing itself (kilroy-source.png)
 logos/favicon/          the favicon drawings: favicon-16.svg, favicon-32.svg
 scripts/build.mjs       builds dist/ and hub/index.html from the files above
 dist/                   what the apps use (generated, committed)
@@ -73,10 +73,12 @@ when the app upgrades (proposed). There is no repo or tag yet: `<account>` and
 
 ## The mark
 
-The drawing is the owner's, traced with potrace and checked against the PNG:
-the two differ only along the edges of the line, by one pixel at most
-(IoU 0.989). The line is one colour; only the two pixels
-flying off take the product's colour.
+The drawing is the owner's. `kilroy-dessin.svg` redraws it in clean shapes
+(head, wall, eyes, nose, hands), each fitted to the PNG in place, size and line
+width: the two differ only along the edges of the line, by 2 px at most on a
+788 px wide drawing. The line is one colour; only the two pixels flying off
+take the product's colour. To thicken the line (as the favicons do), add the
+same amount to every `stroke-width` of the `ink` group.
 
 At small sizes the drawing changes, by design:
 

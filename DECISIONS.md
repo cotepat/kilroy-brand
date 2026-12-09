@@ -13,14 +13,15 @@ owner and is not a rule yet.
 3. **The apps take the hub as an npm git dependency** (owner).
 4. **The mark is the owner's drawing** (owner): head with a stepped right
    shoulder, oval eyes, the long nose over the wall, the hands gripping it,
-   two pixels flying off. Traced to vector, identical to the drawing
-   (owner: "100% identique"; checked by pixel comparison, the two differ by
-   one pixel at most along the edges of the line).
+   two pixels flying off. In vector, identical to the drawing (owner: "100%
+   identique"); see 10.
 5. **The word "Kilroy" is set in Geist 700** (owner), letter-spacing
    −0.04 em, under the drawing.
 6. **Favicons** (owner): 32 px and up, the drawing cropped to the head and
    hands with a thicker line; 16 px, a close-up of the top right of the
-   drawing (arc, eyes, steps, the two pixels).
+   drawing (arc, eyes, steps, the two pixels). Tried again with the clean
+   drawing (the whole face drawn in pixels, with and without hands): the
+   owner kept the close-up.
 7. **The two pixels share one colour.** In the drawing they were two slightly
    different teals (`#00c886` and `#00b48c`); the hub uses one accent per
    product for both.
@@ -29,10 +30,13 @@ owner and is not a rule yet.
    becomes a product. Still open: French names (see below).
 9. **The `.ico` and `.png` favicons sit on a graphite tile** (owner):
    `#131518` with light ink, so they show on light and dark tabs.
-10. **The trace stays as it is** (checked at the owner's request): at 6× the
-    drawing, the trace only softens the stair corners, by less than one pixel
-    of the source PNG. Not worth redrawing for screens; look again only for
-    very large print (a sign, a poster).
+10. **The master is a clean redraw, at the drawing's line weight** (owner).
+    ChatGPT's clean SVG (named shapes, 3 KB) fitted to the drawing in place,
+    size and every line width; within 2 px of the drawing along the line,
+    nowhere else. ChatGPT's own lines were 12 to 23 % thinner: tested, they
+    fade below ~80 px, so the drawing's weight stays. The first potrace trace
+    (within 1 px, but one unreadable shape) is archived in
+    `explorations/2026-12/logos/`.
 11. **The hub is a private GitHub repo** (owner). An app's CI or Docker build
     that installs it needs a token.
 

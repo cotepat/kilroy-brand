@@ -53,16 +53,16 @@ write('dist/tokens.mjs', `// Generated from tokens/tokens.json.\nexport default 
 
 // ── The mark ────────────────────────────────────────────────────────────
 const master = read('logos/master/kilroy-dessin.svg');
-const inkPath = master.match(/<path[^>]*\/>/)[0];
+const inkGroup = master.match(/<g id="ink"[\s\S]*?<\/g>/)[0];
 const pixels = [...master.matchAll(/<rect [^>]*\/>/g)].map((m) => m[0]);
 const VB = master.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); // [x, y, w, h]
-const INK_BOTTOM = 676; // the nose's lowest point, in the drawing's units
+const INK_BOTTOM = 676; // where the wordmark's gap starts, in the drawing's units (as approved)
 
 // ink/accent: literal colours, or null for currentColor / var(--kilroy-accent)
 function markBody({ ink, accent, defaultAccent }) {
   const fill = ink ?? 'currentColor';
   const acc = accent ?? `var(--kilroy-accent, ${defaultAccent})`;
-  return `${inkPath.replace('fill="currentColor"', `fill="${fill}"`)}<g fill="${acc}">${pixels.join('')}</g>`;
+  return `${inkGroup.replaceAll('currentColor', fill)}<g fill="${acc}">${pixels.join('')}</g>`;
 }
 const svg = (vb, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}"${extra}>${HEAD}${body}</svg>\n`;
 
@@ -135,10 +135,11 @@ function ico(entries) { // [{size, data}] → .ico holding PNGs
 // A full-size icon (iOS, Android): the 32's crop (head and hands) on an
 // opaque tile, with a lighter extra stroke than at 32 px; share = the crop's
 // width on the tile (maskable icons keep it inside the safe circle).
-function appIcon(ink, accent, tile, size, share, stroke = 24) {
+function appIcon(ink, accent, tile, size, share, extra = 5.8) {
   const [x, y, w] = vbOf(src32), s = 1000, sc = (s * share) / w;
   const tx = (s - w * sc) / 2 - x * sc, ty = (s - w * sc) / 2 - y * sc;
-  const body = bake(src32, ink, accent).replace(/stroke-width="[^"]+"/, `stroke-width="${stroke}"`);
+  // the master's lines, `extra` units thicker (the 32 px icon adds 13.6)
+  const body = markBody({ ink, accent }).replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${+v + extra}"`);
   return png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}"><rect width="${s}" height="${s}" fill="${tile}"/><g transform="translate(${tx} ${ty}) scale(${sc})">${body}</g></svg>`, size);
 }
 const F = T.favicon;
@@ -151,7 +152,7 @@ for (const [id, p] of Object.entries(T.products)) {
   write(`${dir}/favicon-32.png`, p32);
   write(`${dir}/favicon.ico`, ico([{ size: 16, data: p16 }, { size: 32, data: p32 }, { size: 48, data: p48 }]));
   const [x, y, w, h] = vbOf(src32);
-  write(`${dir}/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${HEAD}<style>.i{fill:${C.light.text};stroke:${C.light.text}}.a{fill:${p.accent.light}}@media (prefers-color-scheme: dark){.i{fill:${C.dark.text};stroke:${C.dark.text}}.a{fill:${p.accent.dark}}}</style>${inner(src32).replace(/fill="currentColor" stroke="currentColor"/, 'class="i"').replace(/<g fill="var\(--kilroy-accent[^"]*"/, '<g class="a"')}</svg>\n`);
+  write(`${dir}/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${HEAD}<style>#ink{color:${C.light.text}}#accent{fill:${p.accent.light}}@media (prefers-color-scheme: dark){#ink{color:${C.dark.text}}#accent{fill:${p.accent.dark}}}</style>${inner(src32)}</svg>\n`);
   write(`${dir}/apple-touch-icon.png`, appIcon(F.ink, a, F.tile, 180, 0.86));
   write(`${dir}/icon-192.png`, appIcon(F.ink, a, F.tile, 192, 0.7));
   write(`${dir}/icon-512.png`, appIcon(F.ink, a, F.tile, 512, 0.7));
