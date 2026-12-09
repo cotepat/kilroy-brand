@@ -35,8 +35,11 @@ owner and is not a rule yet.
     fade below ~80 px, so the drawing's weight stays. The first potrace trace
     (within 1 px, but one unreadable shape) is archived in
     `explorations/2026-12/logos/`.
-11. **The hub is a private GitHub repo** (owner). An app's CI or Docker build
-    that installs it needs a token.
+11. **The hub is a public GitHub repo** (owner, first private, made public
+    the same day): the apps' CI, Docker builds and cloud sessions install it
+    with no token, and nothing in it is secret (every app serves its mark
+    and favicons anyway). Its commits carry the owner's GitHub noreply
+    address.
 12. **One colour per product** (owner: "une couleur par produit"). Each app
     has one accent, its product's; amber is KGF's alone. The guide says so
     now. The colours (owner: "oui ça me va"): Kilroy teal `#00c48c`,
@@ -57,4 +60,4 @@ owner and is not a rule yet.
 
 - **How the apps pin the hub**: to a tag (`#v0.1.0`), so a change here
   reaches an app only when it upgrades; `dist/` committed, so an app never
-  builds the hub.
+  builds the hub. KGF is the first wired this way (2026-12-08).

@@ -265,7 +265,7 @@ ${P.map(([id]) => `        <img src="../dist/favicons/${id}/favicon-16.png" widt
 
 <section>
   <h2>Dans une app</h2>
-  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:&lt;compte&gt;/kilroy-brand#v0.1.0
+  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.0
 
 /* CSS */
 @import "@kilroy/brand/kilroy.css";

@@ -46,7 +46,7 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
 ## In an app
 
 ```sh
-npm install github:<account>/kilroy-brand#v0.1.0
+npm install github:cotepat/kilroy-brand#v0.1.0
 ```
 
 ```css
@@ -68,8 +68,7 @@ the 16 px close-up that the `.ico` holds. Keep it for places that show the
 icon at 32 px or more.
 
 Pin a tag (`#v0.1.0`), not a branch, so that a change here reaches an app only
-when the app upgrades (proposed). There is no repo or tag yet: `<account>` and
-`v0.1.0` are placeholders.
+when the app upgrades (proposed).
 
 ## The mark
 
