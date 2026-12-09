@@ -30,8 +30,9 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
 
 - `kilroy.css`: the neutral colours, type, radii and spacing as `--kilroy-*`
   variables. Light on `:root`, dark on `:root.dark` or `:root[data-theme="dark"]`.
-- `products/<id>.css`: `--kilroy-accent` and `--kilroy-accent-ink` for one
-  product (`kilroy`, `kfp`, `kgf`, `ats`).
+- `products/<id>.css`: `--kilroy-accent`, `--kilroy-accent-ink` (text on
+  it), `--kilroy-accent-soft` and `--kilroy-accent-line` (what is selected: a
+  wash and a line of it) for one product (`kilroy`, `kfp`, `kgf`, `ats`).
 - `tokens.json`, `tokens.mjs`: the same values for scripts.
 - `logos/<id>/`: `mark.svg` and `lockup.svg` (the drawing with "Kilroy" under
   it) in `currentColor` with the product's colour on the two pixels, plus
@@ -46,7 +47,7 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
 ## In an app
 
 ```sh
-npm install github:cotepat/kilroy-brand#v0.1.0
+npm install github:cotepat/kilroy-brand#v0.1.1
 ```
 
 ```css
@@ -67,7 +68,7 @@ at every size, and in a 16 px tab it would show the 32 px drawing instead of
 the 16 px close-up that the `.ico` holds. Keep it for places that show the
 icon at 32 px or more.
 
-Pin a tag (`#v0.1.0`), not a branch, so that a change here reaches an app only
+Pin a tag (`#v0.1.1`), not a branch, so that a change here reaches an app only
 when the app upgrades (proposed).
 
 ## The mark

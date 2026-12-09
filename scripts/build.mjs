@@ -43,9 +43,15 @@ ${vars(T.color.dark)}
 }
 `);
 for (const [id, p] of Object.entries(T.products)) {
-  write(`dist/products/${id}.css`, `/* Generated: ${p.name}'s colour (${p.status}). */
-:root { --kilroy-accent: ${p.accent.light}; --kilroy-accent-ink: ${p['accent-ink'].light}; }
-${DARK} { --kilroy-accent: ${p.accent.dark}; --kilroy-accent-ink: ${p['accent-ink'].dark}; }
+  // the accent, its text, and what is selected: a wash of it (12 %) and a
+  // line of it (55 %), as guide/ui-style.md has them
+  const tones = (hex, ink) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return `--kilroy-accent: ${hex}; --kilroy-accent-ink: ${ink}; --kilroy-accent-soft: rgba(${r}, ${g}, ${b}, 0.12); --kilroy-accent-line: rgba(${r}, ${g}, ${b}, 0.55);`;
+  };
+  write(`dist/products/${id}.css`, `/* Generated: the colour of ${p.name} (${p.status}). */
+:root { ${tones(p.accent.light, p['accent-ink'].light)} }
+${DARK} { ${tones(p.accent.dark, p['accent-ink'].dark)} }
 `);
 }
 write('dist/tokens.json', JSON.stringify(T, null, 2) + '\n');
@@ -265,7 +271,7 @@ ${P.map(([id]) => `        <img src="../dist/favicons/${id}/favicon-16.png" widt
 
 <section>
   <h2>Dans une app</h2>
-  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.0
+  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.1
 
 /* CSS */
 @import "@kilroy/brand/kilroy.css";

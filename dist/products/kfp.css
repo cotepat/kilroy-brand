@@ -1,3 +1,3 @@
-/* Generated: Projection, par Kilroy's colour (settled). */
-:root { --kilroy-accent: #1a5fc7; --kilroy-accent-ink: #ffffff; }
-:root.dark, :root[data-theme="dark"] { --kilroy-accent: #5ea2ff; --kilroy-accent-ink: #0c0d0f; }
+/* Generated: the colour of Projection, par Kilroy (settled). */
+:root { --kilroy-accent: #1a5fc7; --kilroy-accent-ink: #ffffff; --kilroy-accent-soft: rgba(26, 95, 199, 0.12); --kilroy-accent-line: rgba(26, 95, 199, 0.55); }
+:root.dark, :root[data-theme="dark"] { --kilroy-accent: #5ea2ff; --kilroy-accent-ink: #0c0d0f; --kilroy-accent-soft: rgba(94, 162, 255, 0.12); --kilroy-accent-line: rgba(94, 162, 255, 0.55); }
