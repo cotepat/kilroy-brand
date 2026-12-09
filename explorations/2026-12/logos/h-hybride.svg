@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- H, hybrid: a tall head drawn in one line, its right shoulder breaking into pixels; two pixels
+       fly off in the product's colour (--kilroy-accent); oval eyes, the nose over the wall, fingers over it -->
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+    <path d="M19 40.5 V28 A13 13 0 0 1 38.5 16.74 H41.96 V19.64 H44.2 V23.55 H45 V40.5" stroke-linejoin="miter"/>
+    <path d="M2 40.5 H27.9 M36.1 40.5 H62"/>
+    <path d="M29.3 32.6 V44.6 A2.7 2.7 0 0 0 34.7 44.6 V32.6" stroke-linejoin="round"/>
+    <path d="M7.5 43.4 V38.9 A2.5 2.5 0 0 1 12.5 38.9 V43.4 M12.5 38.9 A2.5 2.5 0 0 1 17.5 38.9 V43.4"/>
+    <path d="M46.5 43.4 V38.9 A2.5 2.5 0 0 1 51.5 38.9 V43.4 M51.5 38.9 A2.5 2.5 0 0 1 56.5 38.9 V43.4"/>
+  </g>
+  <ellipse cx="27.2" cy="26" rx="1.9" ry="2.9" fill="currentColor"/>
+  <ellipse cx="36.8" cy="26" rx="1.9" ry="2.9" fill="currentColor"/>
+  <g fill="var(--kilroy-accent, currentColor)">
+    <rect x="46.6" y="13.2" width="3.4" height="3.4"/>
+    <rect x="50.6" y="9.2" width="3.4" height="3.4"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Kilroy, redrawn: three hairs, the head, the wall, the nose over it, the fingers -->
+  <path d="M16 11.2 V8 M12.6 12.2 L11.5 9.4 M19.4 12.2 L20.5 9.4"/>
+  <path d="M7.5 20 A8.5 8.5 0 0 1 24.5 20"/>
+  <path d="M2.5 20 H29.5"/>
+  <path d="M14.3 20 V25 A1.7 1.7 0 0 0 17.7 25 V20"/>
+  <path d="M4 20 V22.6 M6.6 20 V22.6 M25.4 20 V22.6 M28 20 V22.6"/>
+  <circle cx="12.7" cy="16.2" r="1.9" fill="currentColor" stroke="none"/>
+  <circle cx="19.3" cy="16.2" r="1.9" fill="currentColor" stroke="none"/>
+</svg>

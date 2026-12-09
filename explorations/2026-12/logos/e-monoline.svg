@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- E, full (48 px and up): outlined head, pill eyes, the nose over the wall, knuckles gripping it -->
+  <path d="M16 37 A16 16 0 0 1 48 37"/>
+  <path d="M2.5 37 H5.6 M15.2 37 H27.6 M36.4 37 H48.8 M58.4 37 H61.5"/>
+  <path d="M26.5 27.6 V30.6 M37.5 27.6 V30.6" stroke-width="3.4"/>
+  <path d="M29.2 32.4 V45.4 A2.8 2.8 0 0 0 34.8 45.4 V32.4"/>
+  <rect x="5.60" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/><rect x="8.80" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/><rect x="12.00" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/><rect x="48.80" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/><rect x="52.00" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/><rect x="55.20" y="33.60" width="3.20" height="6.80" rx="1.60" stroke-width="2.2"/>
+</svg>

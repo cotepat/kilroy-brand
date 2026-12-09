@@ -1,0 +1,90 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T19:00:00Z"
+ },
+ "title": "Kilroy — branding, exploration 1",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "La famille Kilroy"
+  },
+  "Dir-A.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 820,
+   "title": "A — Kilroy redessiné"
+  },
+  "Dir-B.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 820,
+   "title": "B — Les yeux"
+  },
+  "Dir-C.dc.html": {
+   "x": 1520,
+   "y": 940,
+   "w": 1440,
+   "h": 820,
+   "title": "C — Par-dessus la tuile"
+  },
+  "Dir-D.dc.html": {
+   "x": 3040,
+   "y": 940,
+   "w": 1440,
+   "h": 820,
+   "title": "D — Le mot KILROY"
+  },
+  "Dir-E.dc.html": {
+   "x": 0,
+   "y": 1360,
+   "w": 1440,
+   "h": 820,
+   "title": "E — Monoline, d’après ChatGPT"
+  },
+  "Dir-F.dc.html": {
+   "x": 1520,
+   "y": 1880,
+   "w": 1440,
+   "h": 880,
+   "title": "F — Les pixels"
+  },
+  "Dir-H.dc.html": {
+   "x": 0,
+   "y": 2300,
+   "w": 1440,
+   "h": 720,
+   "title": "H — L’hybride"
+  },
+  "Dir-K.dc.html": {
+   "x": 0,
+   "y": 3140,
+   "w": 1440,
+   "h": 940,
+   "title": "Ton dessin + Geist"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Dir-A.dc.html",
+  "Dir-B.dc.html",
+  "Dir-C.dc.html",
+  "Dir-D.dc.html",
+  "Dir-E.dc.html",
+  "Dir-F.dc.html",
+  "Dir-H.dc.html",
+  "Dir-K.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

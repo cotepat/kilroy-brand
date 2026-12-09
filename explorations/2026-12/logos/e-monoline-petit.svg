@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- E, small (16 to 32 px): one knuckle a hand -->
+  <path d="M7 19.5 A9 9 0 0 1 25 19.5"/>
+  <path d="M1 19.5 H3.2 M6.4 19.5 H13.2 M18.8 19.5 H25.6 M28.8 19.5 H31"/>
+  <path d="M12.9 14 V15.4 M19.1 14 V15.4" stroke-width="2.6"/>
+  <path d="M14.4 16.6 V23.6 A1.6 1.6 0 0 0 17.6 23.6 V16.6"/>
+  <rect x="3.2" y="16.6" width="3.2" height="5.8" rx="1.6" stroke-width="1.9"/>
+  <rect x="25.6" y="16.6" width="3.2" height="5.8" rx="1.6" stroke-width="1.9"/>
+</svg>

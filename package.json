@@ -1,0 +1,31 @@
+{
+  "name": "@kilroy/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Kilroy brand hub: the mark, the favicons, the tokens and the UI style shared by the Kilroy apps.",
+  "type": "module",
+  "exports": {
+    "./kilroy.css": "./dist/kilroy.css",
+    "./products/*.css": "./dist/products/*.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens": "./dist/tokens.mjs",
+    "./logos/*": "./dist/logos/*",
+    "./favicons/*": "./dist/favicons/*"
+  },
+  "files": [
+    "dist",
+    "guide",
+    "tokens",
+    "logos"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/geist": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^2.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Favicon 16 px: a zoom on the top right of the owner's drawing, as in favicon-32.svg:
+       the same arc, the two eyes, the steps of the shoulder (on the pixel grid), the two pixels
+       breaking off in the product's colour (the CSS variable kilroy-accent) -->
+  <path d="M-1 5.8 A11 11 0 0 1 7 4.4 V7 H10 V10 H13 V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/>
+  <ellipse cx="2.2" cy="11.8" rx="1.05" ry="1.6" fill="currentColor"/>
+  <ellipse cx="6.8" cy="11.8" rx="1.05" ry="1.6" fill="currentColor"/>
+  <g fill="var(--kilroy-accent, #00c48c)" shape-rendering="crispEdges">
+    <rect x="13.5" y="0" width="2.5" height="2.5"/>
+    <rect x="11" y="2.5" width="2.5" height="2.5"/>
+  </g>
+</svg>

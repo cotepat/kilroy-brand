@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <mask id="m"><rect width="32" height="32" fill="#fff"/>
+      <circle cx="12.7" cy="10.4" r="1.75" fill="#000"/>
+      <circle cx="19.3" cy="10.4" r="1.75" fill="#000"/>
+      <rect x="0" y="13.1" width="32" height="1.5" fill="#000"/>
+      <path d="M14.4 13.6 V20.4 A1.6 1.6 0 0 0 17.6 20.4 V14.2" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g fill="currentColor" mask="url(#m)">
+    <path d="M7.6 14 A8.4 8.4 0 0 1 24.4 14 Z"/>
+    <rect x="2" y="14" width="28" height="16" rx="5"/>
+  </g>
+</svg>

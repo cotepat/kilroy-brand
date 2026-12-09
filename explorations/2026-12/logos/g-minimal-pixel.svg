@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- G, minimal: the head on the wall, two pill eyes; the pixel trail takes the product's colour (--kilroy-accent) -->
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <path d="M8 22.5 A8 8 0 0 1 24 22.5"/>
+    <path d="M2.5 22.5 H8 M24 22.5 H29.5"/>
+    <path d="M13.3 18 V20 M18.7 18 V20" stroke-width="2.6"/>
+  </g>
+  <g fill="var(--kilroy-accent, currentColor)">
+    <rect x="22.4" y="12.6" width="2.8" height="2.8"/>
+    <rect x="25.2" y="9.8" width="2.8" height="2.8"/>
+    <rect x="28" y="7" width="2.8" height="2.8"/>
+  </g>
+</svg>
