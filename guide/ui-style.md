@@ -7,7 +7,7 @@ and pieces of its own; it does not change these.
 ## Character
 
 Quiet, dense, precise: a workshop tool, not a website. Near-black ground,
-one warm accent, numbers in a mono face, plain words. Nothing decorates;
+one accent, numbers in a mono face, plain words. Nothing decorates;
 everything on screen is something you read or something you act on.
 
 ## Colour
@@ -16,12 +16,11 @@ everything on screen is something you read or something you act on.
   component. Use ncSender's names where they exist, so plugin code reads
   the same.
 - **Dark by default**, light available (`:root` light, `:root.dark` dark).
-- **One accent, amber.** It is for **what acts**: a primary button, a chip
-  or toggle that is on, a focus ring. Never for decoration or headings.
-  > **Open (2026-12-08, brand hub):** one accent for every app, or one per
-  > product (KGF amber, Projection blue, KTS violet: proposals in
-  > `tokens/tokens.json`)? The mark's two pixels take the product's colour
-  > either way. Until decided, this rule stands.
+- **One accent per app, its product's colour** (the owner, 2026-12-08):
+  amber is Guitares' (KGF); each product's is in the brand hub's `tokens/tokens.json`
+  (`--kilroy-accent`), and the mark's two pixels take it too. An app has one
+  accent, never two. It is for **what acts**: a primary button, a chip or
+  toggle that is on, a focus ring. Never for decoration or headings.
 - **What is selected** (a row, an answer, a card, an open line) is a
   **wash and a line of the accent**: `--color-accent-soft` behind,
   `--color-accent-line` around. Not the full accent.
@@ -42,8 +41,8 @@ everything on screen is something you read or something you act on.
 | `--color-text-primary` | `#e8e9eb` | `#17181a` | text |
 | `--color-text-soft` | `#b4b9c0` | `#3a3d42` | labels, section titles |
 | `--color-text-secondary` | `#8e939b` | `#5c6068` | hints, units, metadata |
-| `--color-accent` | `#f5a524` | `#b86e00` | what acts |
-| `--color-accent-ink` | `#1a1206` | `#ffffff` | text on the accent |
+| `--color-accent` | `#f5a524` | `#b86e00` | what acts (KGF's; each app its own) |
+| `--color-accent-ink` | `#1a1206` | `#ffffff` | text on the accent (likewise) |
 | `--color-accent-soft` | accent at 12 % | accent at 12 % | selected: wash |
 | `--color-accent-line` | accent at 55 % | accent at 55 % | selected: line, focus |
 | `--color-success` | `#4ade80` | `#1f8a4c` | ok |

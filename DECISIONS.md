@@ -25,9 +25,7 @@ owner and is not a rule yet.
 7. **The two pixels share one colour.** In the drawing they were two slightly
    different teals (`#00c886` and `#00b48c`); the hub uses one accent per
    product for both.
-8. **Projection, par Kilroy** is the new name of Kilroy FP (owner). "Kilroy's
-   Guitar Factory" for KGF; "KTS" (Kilroy Trading System) for ATS if it
-   becomes a product. Still open: French names (see below).
+8. **Projection, par Kilroy** is the new name of Kilroy FP (owner).
 9. **The `.ico` and `.png` favicons sit on a graphite tile** (owner):
    `#131518` with light ink, so they show on light and dark tabs.
 10. **The master is a clean redraw, at the drawing's line weight** (owner).
@@ -39,18 +37,24 @@ owner and is not a rule yet.
     `explorations/2026-12/logos/`.
 11. **The hub is a private GitHub repo** (owner). An app's CI or Docker build
     that installs it needs a token.
+12. **One colour per product** (owner: "une couleur par produit"). Each app
+    has one accent, its product's; amber is KGF's alone. The guide says so
+    now. The colours (owner: "oui ça me va"): Kilroy teal `#00c48c`,
+    Projection blue `#5ea2ff`, Guitares amber `#f5a524` (KGF decision 163),
+    Trading violet `#9f8cff`; their light-mode and ink values are in
+    `tokens/tokens.json`.
+13. **ATS stays the owner's own tool, never offered** (owner: "il y a trop de
+    règles"). It still takes the family's look, mark and favicon.
+14. **The names: a word that reads in French and English, then "par
+    Kilroy"** (owner). **Guitares, par Kilroy** for KGF (French words read as
+    craft in English, and "guitares" is clear to an English reader);
+    **Trading, par Kilroy** for ATS, a trading system that may hold several
+    algorithms, not one strategy. "Kilroy" carries the trademark: the words
+    before it are descriptive. The code names (`kfp`, `kgf`, `ats`, the
+    repos) are not renamed for now.
 
 ## Proposed, waiting on the owner
 
 - **How the apps pin the hub**: to a tag (`#v0.1.0`), so a change here
   reaches an app only when it upgrades; `dist/` committed, so an app never
   builds the hub.
-- **One accent per product.** `guide/ui-style.md` says "one accent, amber"
-  for every app. The owner leans towards one colour per product, amber then
-  being KGF's alone, but is not sure yet. Proposed: Kilroy teal `#00c48c`,
-  Projection blue `#5ea2ff`, KGF amber `#f5a524` (KGF decision 163), KTS
-  violet `#9f8cff`. Until decided, the guide's rule stands.
-- **French names** (Quebec's Charter of the French language). A pattern for
-  every product: a French word, then "par Kilroy", as in "Projection, par
-  Kilroy". To choose; check each name for conflicts in the Canadian
-  trademarks database before adopting it.

@@ -1,10 +1,10 @@
 # Kilroy brand hub
 
 The one source for the Kilroy look: the mark, the favicons, the colours, the
-type and the UI style guide. It is shared by Projection, par Kilroy (formerly Kilroy FP),
-Kilroy's Guitar Factory (KGF), the ATS project (sp500; KTS if it becomes a
-product) and MaisonLat, which follows the guide. The ids in `dist/` (`kfp`,
-`kgf`, `ats`) are code names; they stay until the names are settled.
+type and the UI style guide. It is shared by Projection, par Kilroy (formerly Kilroy FP), Guitares, par
+Kilroy (formerly Kilroy's Guitar Factory, KGF), Trading, par Kilroy (ATS, the
+sp500 project, the owner's own) and MaisonLat, which follows the guide. The
+ids in `dist/` (`kfp`, `kgf`, `ats`) are code names and stay.
 
 Open `hub/index.html` in a browser (after `npm install`) to see all of it.
 What was decided, and what is still open, is in [DECISIONS.md](DECISIONS.md).
