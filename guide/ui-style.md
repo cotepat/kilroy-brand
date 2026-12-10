@@ -2,13 +2,31 @@
 
 The look and feel shared by all my apps. Derived from the studio's
 "Night shift" (KGF decision 163), written to fit any app. An app may add tokens
-and pieces of its own; it does not change these.
+and pieces of its own; it does not change these. The assistant's voice is
+in [voice.md](voice.md).
 
 ## Character
 
 Quiet, dense, precise: a workshop tool, not a website. Near-black ground,
-one accent, numbers in a mono face, plain words. Nothing decorates;
-everything on screen is something you read or something you act on.
+one accent, numbers in a mono face, titles in the lettering of a machine's
+plate, plain words. Nothing decorates; everything on screen is something you
+read or something you act on.
+
+What makes an app ours, in this order: its words; the thing it is about,
+shown large (the instrument, the plan, the chart); its numbers; and Kilroy,
+where there is nothing else to see.
+
+## Words
+
+- Plain, short, concrete. The domain's own words, settled once and used
+  everywhere. Buttons say what they do ("Choose it", "Put back", "Make
+  it"), never "OK" or "Submit".
+- **A label may be a question** ("Which body?", "A belly cut?"), and the
+  app says of itself what is so ("Kept · in this browser", "Nothing left on
+  this step"). A sentence is written whole.
+- Lengths stored in mm and money in cents; formatted at display in the
+  user's units, so one setting changes every screen.
+- Reply in the user's language; English and French both read naturally.
 
 ## Colour
 
@@ -16,14 +34,21 @@ everything on screen is something you read or something you act on.
   component. Use ncSender's names where they exist, so plugin code reads
   the same.
 - **Dark by default**, light available (`:root` light, `:root.dark` dark).
-- **One accent per app, its product's colour** (the owner, 2026-12-08):
-  amber is Guitares' (KGF); each product's is in the brand hub's `tokens/tokens.json`
+- **One accent per app, its product's colour**: amber is Guitares' (KGF);
+  each product's is in the brand hub's `tokens/tokens.json`
   (`--kilroy-accent`), and the mark's two pixels take it too. An app has one
-  accent, never two. It is for **what acts**: a primary button, a chip or
-  toggle that is on, a focus ring. Never for decoration or headings.
-- **What is selected** (a row, an answer, a card, an open line) is a
-  **wash and a line of the accent**: `--color-accent-soft` behind,
-  `--color-accent-line` around. Not the full accent.
+  accent, never two.
+- **Three states, three treatments, never mixed**:
+  - **What is chosen** (a row, an answer, a card, a tab, a chip, a tool that
+    is on, a button that stays pressed) is **a tone**: `--color-raise`
+    behind, the primary text colour on it. No accent, no line.
+  - **What acts** (a primary button, a link that goes somewhere, a switch
+    that is on) is **the full accent**, its text in `--color-accent-ink`.
+  - **Where the keyboard is** is **a line of the accent**, 2 px,
+    `--color-accent-line`. Nothing else wears that line.
+- **The accent is never a status and never decoration**: not a heading, not
+  a count, not what is merely chosen. (Guitares' amber sits close to a
+  warning's orange: an amber line around a row reads as a warning.)
 - **Status colours**: success green, warning orange, failure red, info
   blue. A status is always **told by a sign too** (`✓ ! ✕`), never colour
   alone.
@@ -34,17 +59,17 @@ everything on screen is something you read or something you act on.
 |---|---|---|---|
 | `--color-bg` | `#0c0d0f` | `#f4f4f2` | page ground, inside fields |
 | `--color-surface` | `#131518` | `#ffffff` | panels, rows |
-| `--color-surface-muted` | `#1a1d21` | `#ecece9` | cards, secondary buttons |
-| `--color-raise` | `#23272c` | `#e2e2de` | hover, pressed, active tab |
-| `--color-border` | `rgba(255,255,255,.07)` | `rgba(20,20,20,.10)` | quiet divider |
-| `--color-border-strong` | `rgba(255,255,255,.13)` | `rgba(20,20,20,.18)` | a line that must show |
+| `--color-surface-muted` | `#1a1d21` | `#ecece9` | cards, secondary buttons, a plate of tools |
+| `--color-raise` | `#23272c` | `#e2e2de` | what is chosen; a hover, a pressed button |
+| `--color-border` | `rgba(255,255,255,.07)` | `rgba(20,20,20,.10)` | between two panels of one tone |
+| `--color-border-strong` | `rgba(255,255,255,.13)` | `rgba(20,20,20,.18)` | around a field |
 | `--color-text-primary` | `#e8e9eb` | `#17181a` | text |
-| `--color-text-soft` | `#b4b9c0` | `#3a3d42` | labels, section titles |
-| `--color-text-secondary` | `#8e939b` | `#5c6068` | hints, units, metadata |
+| `--color-text-soft` | `#b4b9c0` | `#3a3d42` | text read second: a row's detail, a section's words |
+| `--color-text-secondary` | `#8e939b` | `#5c6068` | what helps: a label, a hint, a unit, metadata |
 | `--color-accent` | `#f5a524` | `#b86e00` | what acts (KGF's; each app its own) |
 | `--color-accent-ink` | `#1a1206` | `#ffffff` | text on the accent (likewise) |
-| `--color-accent-soft` | accent at 12 % | accent at 12 % | selected: wash |
-| `--color-accent-line` | accent at 55 % | accent at 55 % | selected: line, focus |
+| `--color-accent-line` | accent at 55 % | accent at 55 % | the keyboard's focus |
+| `--color-accent-soft` | accent at 12 % | accent at 12 % | no use in a new piece (kept until the apps are off it) |
 | `--color-success` | `#4ade80` | `#1f8a4c` | ok |
 | `--color-warn` | `#ff8a52` | `#c2500f` | warning |
 | `--color-danger` | `#ff5d6c` | `#c62f3d` | error, destructive |
@@ -54,47 +79,129 @@ everything on screen is something you read or something you act on.
 Tinted backgrounds (hints, check badges) are the status colour mixed at
 12–18 % with transparent (`color-mix`), never a new hex.
 
+**Text that is read is primary or soft**; secondary is for what helps. A
+screen that is mostly secondary grey has no hierarchy.
+
 ## Type
 
 - **Geist** for words, **Geist Mono** for numbers (from their npm
   packages, not a CDN). Every number a user reads or types is mono with
   tabular figures: values, measurements, money, counts, versions.
-- Base 14 px. Labels and small text 12 px, hints 11–12 px, page title
-  26 px / 600 / −0.02 em. Weights 400, 500, 600; 700 only for a total.
+- **Titles are in Barlow Semi Condensed 600** (`--kilroy-font-title`, from
+  `@fontsource/barlow-semi-condensed`): the narrow lettering of a machine's
+  plate and of a technical drawing. Titles only: a page's title, the name of
+  what is open (a model, a project) in the bar, a section's question, a
+  dialog's or a panel's title. Never running text, a label, a button or a
+  number.
+- **Four sizes, each with its role and its token**; nothing in between (no
+  11.5, no 12.5, no 14):
+
+  | Token | Size | Face | Role |
+  |---|---|---|---|
+  | `--kilroy-text-small` | 12 px | Geist | a label, a hint, a unit, metadata |
+  | `--kilroy-text-base` | 13 px | Geist | the text, a value, a button |
+  | `--kilroy-text-head` | 18 px | title face | a section's question, the open thing's name, a dialog's title |
+  | `--kilroy-text-title` | 28 px | title face | the page's title |
+
+  (A condensed face reads a size smaller: 18 and 28 in the title face stand
+  where a regular face would be 15 and 24. A keycap or a badge's figure may
+  be 11 px.)
+- Weights 400, 500, 600; 700 only for a total.
 - **A label is plain words**: sentence case, no small capitals, no letter
   spacing, no colon.
 
 ## Space and shape
 
 - Spacing on an 8 px grid: 8, 16, 24, 32 (4 and 12 inside dense pieces).
-- Radius 8 px for controls and rows, 12 px for cards and panels, full
-  round for chips and toggles.
+- **Three control heights** (`--kilroy-control-sm`, `-md`, `-lg`): 28 px in
+  a toolbar and for a chip; 34 px for a field and a button; 40 px at a
+  page's foot and for anything on a phone.
+- **Three radii** (`--kilroy-radius-inner`, `-control`, `-card`): 6 px
+  inside a control (a segment's answer, a tool on its plate); 8 px for a
+  control and a row; 12 px for a card, a panel, a popup. Full round for
+  chips and switches.
+- A size, a height or a radius is a token, as a colour is.
 - **Depth by tone, not shadow**: bg → surface → surface-muted → raise. A
   shadow (`--shadow-elevated`) only on what floats: popups, dialogs, menus.
-- Panels have no borders of their own; a line separates only where tone
-  can't.
+- **A line is earned.** It goes around a field one types in, and between
+  two panels of the same tone. Nothing else has an outline: a group of
+  buttons is a plate of one tone; a name that opens a menu is text with its
+  chevron; a secondary button is a tone.
 
 ## Pieces
 
 Shared pieces live in one `base.css`; a component's own style only lays
 them out.
 
-- **Button**: primary is the accent with accent-ink text; secondary is
-  surface-muted; ghost is a strong outline. One primary per area. Hover
-  brightens slightly; disabled is 45 % opacity.
+- **Button**: primary is the accent with accent-ink text; secondary is a
+  tone, surface-muted, with no outline; one that stays pressed is raise.
+  One primary per area. Hover is a step up; disabled is 45 % opacity. A
+  button at work shows the two pixels (below), not a wheel.
 - **Field**: a well, the page's ground with a strong line, 34 px tall;
-  focus is a 2 px accent-line ring. Units sit outside, in secondary text.
-  An empty field's placeholder is the value it stands for, faint.
-- **Segmented control** for 2–5 exclusive answers; **cards (picks)** for
-  more, or when each answer needs a picture or a line of description;
-  **toggle** for yes or no, always one row with its label.
-- **Chip**: round, 12 px, 600. On = accent (an action filter) or
-  wash-and-line (a chosen option).
+  focus is the accent's line. Units sit outside, in secondary text. An
+  empty field's placeholder is the value it stands for, faint.
+- **Segmented control** for 2–5 exclusive answers that fit on one row: its
+  ground is the page's, with no line; the answer chosen is raise. Answers
+  that would wrap are cards. **Tabs** are drawn the same.
+- **Cards (picks)** for more answers, or when each needs a picture or a
+  line of description; the one chosen is raise. **Switch** for yes or no,
+  always one row with its label; on, it is the accent.
+- **Chip**: round, 12 px, 600; chosen, it is raise.
+- **The top bar** is a line of text with one well in it, the search: the
+  places, the open thing's name and its version are text, what is current a
+  tone.
 - **Table**: dense, header in secondary 12 px over a strong line, rows on
   quiet lines, numbers right-aligned and mono, group rows in soft text.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
 - **Dialog / popup**: over a 45 % black veil, elevated, near the top, one
   clear way out (Escape, Back, a click outside).
+
+## Kilroy in the interface
+
+The mark is a man looking over a line, and an interface is made of lines.
+He does two things, and no more.
+
+**He looks**, where there is nothing else to see, always over a real line
+of the screen:
+
+- an empty state: an empty list, a card with no picture;
+- nothing left to fix: a review where everything holds;
+- a long wait (an export, a render, more than a few seconds): he sits on
+  the progress line, where the work has got to;
+- a threshold (sign-in, not found, offline): over the card's top edge.
+
+**He signs**, as "Kilroy was here":
+
+- the title block of what an app prints (a plan, a report);
+- one hidden place per app, found only by looking. In Guitares: the neck
+  pocket of the 3D model, seen when the neck is hidden. In the model only:
+  nothing is engraved on an instrument.
+
+**His two pixels alone**, where he would be too much
+(`logos/<id>/pixels.svg`, its two squares classed `a` and `b`):
+
+- blinking in turn, something is at work: a busy button, a panel loading.
+  They stand where a spinning wheel would;
+- still, something changed and is not saved as a version yet;
+- in the assistant's panel they are its presence ([voice.md](voice.md)).
+
+**So that it is never too much:**
+
+- One pose, one drawing: no moods, no costumes, no expressions. A mark, not
+  a mascot.
+- The drawing never speaks: no bubble, no tip, no "Oops". The app's words
+  stay the app's; the voice has one place, the assistant's panel.
+- Always over a real line of the screen, never floating.
+- One per screen, besides the bar's mark.
+- Never on the working path: a tree, fields, tools, checks.
+- He never moves. Only the pixels do, and they stop when the system asks
+  for reduced motion.
+
+**To draw him**: `logos/<id>/icon.svg` at 48 to 64 px, in the secondary
+text colour, his pixels in the accent. His wall crosses the drawing at
+66.4 % of its height and is 6.6 % of its width thick: the line he looks
+over continues it at that height and thickness, to the left and to the
+right of the drawing, never behind it (the hands are open shapes).
 
 ## Behaviour
 
@@ -119,15 +226,6 @@ them out.
 - Long panels get a strip of their section names; a section's title stays
   pinned while it is read.
 
-## Words
-
-- Plain, short, concrete. The domain's own words, settled once and used
-  everywhere. Buttons say what they do ("Choose it", "Put back"), never
-  "OK" or "Submit".
-- Lengths stored in mm and money in cents; formatted at display in the
-  user's units, so one setting changes every screen.
-- Reply in the user's language; English and French both read naturally.
-
 ## Exceptions
 
 Where an app has a good reason to differ, these are allowed; anything else
@@ -147,6 +245,8 @@ follows the rules above.
 ## Checking
 
 Judge every screen in both themes, in a headless screenshot, at the size
-it is used. Look for: a colour typed outside the tokens, a number not in
-mono, the full accent on something that doesn't act, a status told by
-colour alone.
+it is used. Look for: a colour typed outside the tokens; a number not in
+mono; the accent on something that doesn't act; a line of the accent on
+what is only chosen; an outline on what is not a field; a size, a height or
+a radius off the scale; a title not in the title face; a wheel that spins;
+a status told by colour alone; Kilroy beside something to read or to do.

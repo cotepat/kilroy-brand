@@ -1,6 +1,6 @@
 // Generated from tokens/tokens.json.
 export default {
-  "$comment": "The source of the Kilroy look. scripts/build.mjs turns it into dist/. Values from guide/ui-style.md (KGF's Night shift, decision 163). 'status' on a product: settled = decided by the owner; proposed = waiting on the owner.",
+  "$comment": "The source of the Kilroy look. scripts/build.mjs turns it into dist/. Values from guide/ui-style.md (KGF's Night shift, decision 163; the title face, the four text sizes, the three control heights and the three radii: decisions 15 and 18 here). 'status' on a product: settled = decided by the owner; proposed = waiting on the owner.",
   "color": {
     "dark": {
       "bg": "#0c0d0f",
@@ -92,9 +92,12 @@ export default {
   "type": {
     "ui": "\"Geist Variable\", \"Geist\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "mono": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
-    "base": "14px",
+    "title-face": "\"Barlow Semi Condensed\", \"DIN Alternate\", \"Arial Narrow\", sans-serif",
+    "title-weight": 600,
     "small": "12px",
-    "title": "26px",
+    "base": "13px",
+    "head": "18px",
+    "title": "28px",
     "weights": [
       400,
       500,
@@ -109,9 +112,15 @@ export default {
     }
   },
   "radius": {
+    "inner": "6px",
     "control": "8px",
     "card": "12px",
     "chip": "999px"
+  },
+  "control": {
+    "sm": "28px",
+    "md": "34px",
+    "lg": "40px"
   },
   "space": {
     "xs": "8px",

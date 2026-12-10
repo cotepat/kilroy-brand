@@ -1,6 +1,6 @@
 {
   "name": "@kilroy/brand",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "description": "The Kilroy brand hub: the mark, the favicons, the tokens and the UI style shared by the Kilroy apps.",
   "type": "module",
@@ -24,6 +24,7 @@
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@fontsource/geist": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "opentype.js": "^2.0.0"

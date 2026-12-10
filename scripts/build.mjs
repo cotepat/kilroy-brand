@@ -22,10 +22,15 @@ const vars = (o, prefix = 'kilroy') => Object.entries(o).map(([k, v]) => `  --${
 const shared = [
   `  --kilroy-font-ui: ${T.type.ui};`,
   `  --kilroy-font-mono: ${T.type.mono};`,
-  `  --kilroy-text-base: ${T.type.base};`,
+  // titles only (a page's title, the open thing's name, a section's question)
+  `  --kilroy-font-title: ${T.type['title-face']};`,
+  `  --kilroy-title-weight: ${T.type['title-weight']};`,
   `  --kilroy-text-small: ${T.type.small};`,
+  `  --kilroy-text-base: ${T.type.base};`,
+  `  --kilroy-text-head: ${T.type.head};`,
   `  --kilroy-text-title: ${T.type.title};`,
   vars(T.radius, 'kilroy-radius'),
+  vars(T.control, 'kilroy-control'),
   ...Object.entries(T.space).filter(([, v]) => typeof v === 'string').map(([k, v]) => `  --kilroy-space-${k}: ${v};`),
 ].join('\n');
 const DARK = ':root.dark, :root[data-theme="dark"]';
@@ -43,8 +48,8 @@ ${vars(T.color.dark)}
 }
 `);
 for (const [id, p] of Object.entries(T.products)) {
-  // the accent, its text, and what is selected: a wash of it (12 %) and a
-  // line of it (55 %), as guide/ui-style.md has them
+  // the accent, its text, a line of it (55 %: the keyboard's focus) and a
+  // wash of it (12 %: no use in a new piece, kept until the apps are off it)
   const tones = (hex, ink) => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     return `--kilroy-accent: ${hex}; --kilroy-accent-ink: ${ink}; --kilroy-accent-soft: rgba(${r}, ${g}, ${b}, 0.12); --kilroy-accent-line: rgba(${r}, ${g}, ${b}, 0.55);`;
@@ -107,6 +112,21 @@ for (const [id, p] of Object.entries(T.products)) {
   write(`dist/logos/${id}/lockup.svg`, svg(lockVB, lockBody({ defaultAccent: d })));
   write(`dist/logos/${id}/lockup-on-dark.svg`, svg(lockVB, lockBody({ ink: C.dark.text, accent: p.accent.dark })));
   write(`dist/logos/${id}/lockup-on-light.svg`, svg(lockVB, lockBody({ ink: C.light.text, accent: p.accent.light })));
+}
+
+// The two pixels alone (guide/ui-style.md, "Kilroy in the interface"): at
+// work when they blink in turn, still when something changed; each has its
+// class (a: the upper, b: the lower) so a page can blink them apart
+const PX = pixels.map((r) => Object.fromEntries([...r.matchAll(/(\w+)="([\d.]+)"/g)].map((m) => [m[1], +m[2]])));
+const pxVB = (() => {
+  const x0 = Math.min(...PX.map((r) => r.x)), y0 = Math.min(...PX.map((r) => r.y));
+  return [x0, y0, Math.max(...PX.map((r) => r.x + r.width)) - x0, Math.max(...PX.map((r) => r.y + r.height)) - y0];
+})();
+const pxBody = (fill) => `<g fill="${fill}">${pixels.map((r, i) => r.replace('<rect ', `<rect class="${'ab'[i]}" `)).join('')}</g>`;
+for (const [id, p] of Object.entries(T.products)) {
+  write(`dist/logos/${id}/pixels.svg`, svg(pxVB, pxBody(`var(--kilroy-accent, ${p.accent.dark})`)));
+  write(`dist/logos/${id}/pixels-on-dark.svg`, svg(pxVB, pxBody(p.accent.dark)));
+  write(`dist/logos/${id}/pixels-on-light.svg`, svg(pxVB, pxBody(p.accent.light)));
 }
 
 // ── Favicons ────────────────────────────────────────────────────────────
@@ -189,11 +209,13 @@ ${HEAD}
 <link rel="icon" href="../dist/favicons/kilroy/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/index.css">
 <link rel="stylesheet" href="../node_modules/@fontsource-variable/geist-mono/index.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow-semi-condensed/600.css">
 <link rel="stylesheet" href="../dist/kilroy.css">
+<link rel="stylesheet" href="../dist/products/kilroy.css">
 <style>
   body { margin: 0; background: var(--kilroy-bg); color: var(--kilroy-text); font: 14px/1.5 var(--kilroy-font-ui); }
   main { max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 48px; }
-  h1 { font-size: 34px; letter-spacing: -0.02em; margin: 0; } h2 { font-size: 20px; margin: 0 0 16px; }
+  h1 { font: var(--kilroy-title-weight) 40px/1.1 var(--kilroy-font-title); margin: 0; } h2 { font: var(--kilroy-title-weight) 24px/1.2 var(--kilroy-font-title); margin: 0 0 16px; }
   p { color: var(--kilroy-text-soft); margin: 0; max-width: 760px; }
   code, .mono { font-family: var(--kilroy-font-mono); font-size: 12px; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -210,6 +232,14 @@ ${HEAD}
   .tab.dark { background: #23272c; color: #e8e9eb; } .tab.light { background: #fff; color: #17181a; }
   .icons { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
   a { color: var(--kilroy-text-soft); }
+  .peek { --s: 64px; display: flex; align-items: flex-start; color: var(--kilroy-text-secondary); }
+  .peek::before, .peek::after { content: ""; height: calc(var(--s) * .0656); margin-top: calc(var(--s) * .6311); background: currentColor; }
+  .peek::before { flex: 0 0 24px; border-radius: 99px 0 0 99px; } .peek::after { flex: 1; border-radius: 0 99px 99px 0; }
+  .peek svg { width: var(--s); height: var(--s); flex: none; }
+  .px { width: 20px; height: 20px; } .px.busy .a { animation: px 1s steps(1) infinite; } .px.busy .b { animation: px 1s steps(1) infinite .5s; }
+  @keyframes px { 0% { opacity: 1; } 50% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .px.busy .a, .px.busy .b { animation: none; } }
+  .row { display: flex; align-items: center; gap: 12px; }
 </style>
 </head>
 <body class="dark">
@@ -218,7 +248,7 @@ ${HEAD}
 <header style="display:flex;flex-direction:column;gap:8px">
   <img src="../dist/logos/kilroy/lockup-on-dark.svg" alt="Kilroy" style="width:220px">
   <h1>Kilroy — brand hub</h1>
-  <p>La source unique de la marque : le dessin, les favicons, les couleurs, la typo et le guide d’interface (<a href="../guide/ui-style.md">guide/ui-style.md</a>). Les apps l’installent par npm ; cette page est générée à partir des mêmes fichiers.</p>
+  <p>La source unique de la marque : le dessin, les favicons, les couleurs, la typo, le guide d’interface (<a href="../guide/ui-style.md">guide/ui-style.md</a>) et la voix de l’assistant (<a href="../guide/voice.md">guide/voice.md</a>). Les apps l’installent par npm ; cette page est générée à partir des mêmes fichiers.</p>
 </header>
 
 <section>
@@ -271,15 +301,30 @@ ${P.map(([id]) => `        <img src="../dist/favicons/${id}/favicon-16.png" widt
 <section>
   <h2>Typographie</h2>
   <div class="card">
-    <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Geist pour les mots</div>
+    <div style="font:var(--kilroy-title-weight) var(--kilroy-text-title)/1.15 var(--kilroy-font-title)">Barlow Semi Condensed pour les titres</div>
+    <div style="font:var(--kilroy-title-weight) var(--kilroy-text-head)/1.25 var(--kilroy-font-title)">La question d’une section, le nom de ce qui est ouvert</div>
+    <div style="font-size:var(--kilroy-text-base)">Geist pour les mots : le texte, une valeur, un bouton (${T.type.base}).</div>
+    <div style="font-size:var(--kilroy-text-small);color:var(--kilroy-text-secondary)">Un libellé, une aide, une unité (${T.type.small}).</div>
     <div class="mono" style="font-size:20px;color:var(--kilroy-text-soft)">1 234 567,89 $ · 648 mm</div>
-    <small style="color:var(--kilroy-text-secondary)">Geist Mono pour les chiffres, en chiffres tabulaires. Le mot « Kilroy » du logo : Geist 700, interlettrage −0,04 em, converti en contours.</small>
+    <small style="color:var(--kilroy-text-secondary)">Quatre tailles : ${T.type.small}, ${T.type.base}, ${T.type.head}, ${T.type.title}. Geist Mono pour les chiffres, en chiffres tabulaires. Le mot « Kilroy » du logo : Geist 700, interlettrage −0,04 em, converti en contours.</small>
+  </div>
+</section>
+
+<section>
+  <h2>Kilroy dans l’interface</h2>
+  <p style="margin-bottom:16px">Il regarde par-dessus une vraie ligne de l’écran, là où il n’y a rien d’autre à voir ; il signe ce qu’une app imprime ; ses deux pixels seuls disent « au travail » et « quelque chose a changé ». Les règles : <a href="../guide/ui-style.md">guide/ui-style.md</a>.</p>
+  <div class="grid">
+    <div class="card"><strong>Il regarde</strong><div class="peek">${fs.readFileSync(at('dist/logos/kilroy/icon.svg'), 'utf8').trim()}</div><small style="color:var(--kilroy-text-secondary)">Un état vide, plus rien à corriger, une longue attente, un seuil. La ligne continue son mur.</small></div>
+    <div class="card"><strong>Ses deux pixels</strong>
+      <div class="row">${svg(pxVB, pxBody('var(--kilroy-accent)'), ' class="px busy"').trim()}<span>Au travail : ils clignotent à tour de rôle.</span></div>
+      <div class="row">${svg(pxVB, pxBody('var(--kilroy-accent)'), ' class="px"').trim()}<span>Fixes : quelque chose a changé.</span></div>
+      <small style="color:var(--kilroy-text-secondary)">À la place de la roue qui tourne. Dans le panneau de l’assistant, ils sont sa présence.</small></div>
   </div>
 </section>
 
 <section>
   <h2>Dans une app</h2>
-  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.1.2
+  <div class="card"><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--kilroy-text-soft)">npm install github:cotepat/kilroy-brand#v0.2.0
 
 /* CSS */
 @import "@kilroy/brand/kilroy.css";

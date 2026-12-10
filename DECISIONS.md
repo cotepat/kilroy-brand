@@ -3,6 +3,54 @@
 Newest first. "Owner" means the owner decided it; "proposed" is waiting on the
 owner and is not a rule yet.
 
+## 2026-12-10
+
+After a review of the studio's look (KGF), each point shown as it is and as
+proposed; the owner: "J'adore tout", then "je suis d'accord avec tout". The
+guide has them now (`guide/ui-style.md`, `guide/voice.md`); no app has moved
+to them yet.
+
+15. **Titles are in Barlow Semi Condensed 600** (owner: "Police plaque"):
+    the narrow lettering of a machine's plate and of a technical drawing,
+    chosen among ten faces. Titles only (a page's title, the open thing's
+    name, a section's question, a dialog's title); Geist stays for words,
+    Geist Mono for numbers, and the word "Kilroy" of the logo stays Geist
+    700 (5). `--kilroy-font-title`.
+16. **What is chosen is a tone, not the accent** (owner). Chosen: raise.
+    Acts: the full accent. Keyboard focus: the accent's line. Never mixed.
+    This replaces "what is selected is a wash and a line of the accent"
+    (KGF decision 163's rule): with the line on every chosen thing nothing
+    read as chosen, and Guitares' amber sat beside the warning's orange.
+    `--kilroy-accent-soft` has no use in a new piece; it stays until the
+    apps are off it.
+17. **A line is earned** (owner): around a field one types in, and between
+    two panels of the same tone. A group of buttons is a plate of one tone,
+    a secondary button a tone, a name that opens a menu text with its
+    chevron.
+18. **A scale, as tokens** (owner). Text: 12, 13, and titles at 18 and 28
+    in the title face (the 15 and 24 shown to the owner, × 1.2 as they were
+    drawn: a condensed face reads a size smaller); the base moves from 14 to
+    13, the studio's own density. Control heights 28, 34, 40. Radii 6, 8,
+    12. Measured on one screen of the studio before: 11 text sizes, 16
+    button heights, 10 radii.
+19. **Kilroy looks over a real line of the screen** (owner: "J'adore l'idée
+    de Kilroy qui observe les panneaux"), where there is nothing else to
+    see: an empty state, nothing left to fix, a long wait, a threshold. One
+    pose, mute, one per screen, never on the working path, never moving.
+20. **Kilroy signs** (owner): the title block of what an app prints, and
+    one hidden place per app. In Guitares the neck pocket of the 3D model,
+    in the model only (owner: "juste sur le modèle, pas de gravure").
+21. **His two pixels alone** (owner: "en particulier les 2 pixels seuls"):
+    blinking in turn for work in progress, in place of a spinning wheel;
+    still for a change not yet saved as a version; the assistant's presence
+    in its panel. `logos/<id>/pixels.svg`.
+22. **The assistant is named Kilroy, with one voice across the apps**
+    (owner's idea: "Est-ce que l'assistant pourrait s'appeler Kilroy ? Il
+    pourrait avoir une certaine personnalité qui reviendrait entre les
+    apps"). The drawing stays mute; the voice has one place, his panel, and
+    only when spoken to; he says he is an AI. `guide/voice.md`. "Kilroy"
+    now names the house and its assistant both.
+
 ## 2026-12-08
 
 1. **The brand hub is this repo** (owner). It holds the mark, the favicons,
