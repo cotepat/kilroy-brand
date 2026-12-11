@@ -34,6 +34,45 @@ what the pass built and what he settled (v0.3.0).
     inside its frame; what is chosen about the chosen thing at a popup's
     foot. "Checking" looks for each.
 
+After a third pass on the studio's UI, the same day (KGF decision 593; the
+owner: "tu repars à neuf et tu refais une (troisième!) bonne passe sur le
+UI", then "vas-y, construis tout"). The guide gains what it built. Written
+from the studio as it is, by Claude on the owner's word; his to confirm on
+seeing them (v0.4.0).
+
+27. **What is pointed at is a veil, never the chosen tone.** Decision 16
+    gave a hover the chosen tone, `--color-raise`: in a list, the row under
+    the pointer read as chosen. A hover is now the text's colour at 4 %
+    over whatever is there (`--color-hover`, worn as a background image),
+    so "Three states" are four. `guide/ui-style.md`, "Colour".
+28. **The accent once, the rest quiet; red only for what is wrong.** An
+    action or a state said on every line of a list is quiet (the accent
+    under the pointer, a state's colour on its dot); a sentence is never in
+    the accent, only the words that go somewhere; what is still to do is
+    not red.
+29. **A sentence keeps the measure**: 80 characters at most
+    (`--measure`), however wide the page.
+30. **What is pinned has a budget**: one line saying where one is, a
+    section's title, the foot; a page's head scrolls with it. The same for
+    a popup's foot, and what waits at a page's head is a line each from
+    three. This amends decision 26's "a check's line on two lines at
+    most", which stands for a check alone.
+31. **Words that act are one of three** (a way with its sign last, a word
+    that shows more here, a command that is a button), each drawn once.
+32. **What gives way first is said, and the shell doesn't move**: the
+    detail is cut before the name; a menu's cut answer is said whole under
+    it; a state that comes and goes stands after the field; buttons stand
+    before a list that grows; no bounce past a page's ends.
+33. **One sign for a check, one meaning for a ring, one grid for a page,
+    a ground known to what stands on it.**
+34. **A word in a drawing is never under 9 px**: too narrow, the drawing
+    keeps its picture and says its words under it, as text.
+35. **A box to tick is in "Which control"** (several of a list, nothing
+    done until a button), drawn as a field is. **A dialog has a veil, the
+    shared popup of choices has none**: the guide said both had one, and
+    the studio's popup never did, on purpose (what it changes stays in
+    sight).
+
 ## 2026-12-10
 
 After a review of the studio's look (KGF), each point shown as it is and as
@@ -141,6 +180,11 @@ to them yet.
     repos) are not renamed for now.
 
 ## Proposed, waiting on the owner
+
+- **The veil and the measure as the hub's tokens** (`--kilroy-hover`,
+  `--kilroy-measure`, in `tokens/tokens.json` and `dist/`): today they
+  are the studio's own, in its `theme.css`, and the guide gives their
+  values (decisions 27 and 29, v0.4.0).
 
 - **How the apps pin the hub**: to a tag (`#v0.1.0`), so a change here
   reaches an app only when it upgrades; `dist/` committed, so an app never

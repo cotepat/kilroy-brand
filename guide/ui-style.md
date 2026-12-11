@@ -50,7 +50,13 @@ where there is nothing else to see.
   each product's is in the brand hub's `tokens/tokens.json`
   (`--kilroy-accent`), and the mark's two pixels take it too. An app has one
   accent, never two.
-- **Three states, three treatments, never mixed**:
+- **Four states, four treatments, never mixed**:
+  - **What is pointed at** is **a veil**: the text's colour at 4 %
+    (`--color-hover`), laid over whatever ground is there as a background
+    image (`--veil-hover`), never a ground of its own. Less than a tone: a
+    row under the pointer never reads as the row that is chosen, and what
+    is chosen stays chosen under the pointer. A hover rule never sets a
+    background colour, so none has to be undone for what is on.
   - **What is chosen** (a row, an answer, a card, a tab, a chip, a tool that
     is on, a button that stays pressed) is **a tone**: `--color-raise`
     behind, the primary text colour on it. No accent, no line.
@@ -61,9 +67,19 @@ where there is nothing else to see.
 - **The accent is never a status and never decoration**: not a heading, not
   a count, not what is merely chosen. (Guitares' amber sits close to a
   warning's orange: an amber line around a row reads as a warning.)
+- **The accent once, the rest quiet.** In a list the accent is on the one
+  thing that acts, never on each line: an action every line has ("+ Add"
+  on a hundred parts) is in the secondary text and takes the accent on the
+  line under the pointer or the keyboard. A sentence is never in the
+  accent: only the few words that go somewhere are. One item of a menu is
+  never in the accent to set it apart; a line over it does that.
 - **Status colours**: success green, warning orange, failure red, info
   blue. A status is always **told by a sign too** (`✓ ! ✕`), never colour
-  alone.
+  alone. **Red is for what is wrong**: what is only still to do (a part to
+  buy, a step to decide) is the warning's tone or none.
+- **A state said on every line of a list is its dot**: the dot in the
+  state's tone (hollow while it is on its way), its words in the text's
+  colour. Twenty lines of red words read as twenty errors.
 - **A value set elsewhere** (by another part, a rule, a parent) is shown in
   `--color-fixed` on a dashed line: read only, never offered as a field.
 
@@ -72,7 +88,8 @@ where there is nothing else to see.
 | `--color-bg` | `#0c0d0f` | `#f4f4f2` | page ground, inside fields |
 | `--color-surface` | `#131518` | `#ffffff` | panels, rows |
 | `--color-surface-muted` | `#1a1d21` | `#ecece9` | cards, secondary buttons, a plate of tools |
-| `--color-raise` | `#23272c` | `#e2e2de` | what is chosen; a hover, a pressed button |
+| `--color-raise` | `#23272c` | `#e2e2de` | what is chosen; a pressed button |
+| `--color-hover` | text at 4 % | text at 4 % | what is pointed at, worn as a veil (`--veil-hover`) |
 | `--color-border` | `rgba(255,255,255,.07)` | `rgba(20,20,20,.10)` | between two panels of one tone |
 | `--color-border-strong` | `rgba(255,255,255,.13)` | `rgba(20,20,20,.18)` | around a field |
 | `--color-text-primary` | `#e8e9eb` | `#17181a` | text |
@@ -92,6 +109,11 @@ Tinted backgrounds (hints, check badges) are the status colour mixed at
 
 **Text that is read is primary or soft**; secondary is for what helps. A
 screen that is mostly secondary grey has no hierarchy.
+
+**A ground is known to what stands on it.** A chip or a card that is a
+choice stands a tone off its ground: muted on a page, the surface's on a
+popup or a card that is already muted (one variable the ground sets,
+`--chip-ground`), so a choice never melts into what it lies on.
 
 ## Type
 
@@ -118,6 +140,10 @@ screen that is mostly secondary grey has no hierarchy.
   where a regular face would be 15 and 24. A keycap or a badge's figure may
   be 11 px.)
 - Weights 400, 500, 600; 700 only for a total.
+- **A sentence keeps the measure**: a line of text that is read (a hint, a
+  check's sentence, a why, an empty state) is at most 80 characters
+  (`--measure: 80ch`), however wide its page. On a wide page the columns
+  beside it hold something else, or nothing.
 - **A label is plain words**: sentence case, no small capitals, no letter
   spacing, no colon.
 
@@ -154,6 +180,9 @@ How a page is put together, whatever it is about.
 - **Nothing sits alone on a line that could hold more.** A card, a picture
   or a question that takes one cell of a wide grid has what goes with it
   beside it: a page two-thirds empty beside one card is laid out wrong.
+- **One grid for a page.** Its cells, a row's values and its cards stand on
+  the same columns (in the studio 320 px at least, 32 px apart): a card's
+  edge is a cell's edge, never a second grid a few pixels off the first.
 - **A page lays itself out in the width it is given**, not the window's:
   the same page is a wide page, a narrow column beside something else, and
   a phone's screen. In a narrow place, words that repeat what stands beside
@@ -163,6 +192,26 @@ How a page is put together, whatever it is about.
   over a long list, a section's title. **Nothing floats over a page's
   content**: a button laid over a corner covers something sooner or later.
   A way that is only needed once the page is scrolled goes into the foot.
+- **What is pinned has a budget**: one line saying where one is, a
+  section's title, the foot. A page's head (its title, its answer, its
+  buttons, what waits) scrolls away with the page; once its title has
+  gone, a 40 px line holds the name and the state, and a click on it goes
+  back to the top. A head pinned whole took a third of a narrow column.
+  The same in a popup: what is held at its foot leaves a whole row of what
+  is chosen among in sight, or goes beside it.
+- **What waits at a page's head stays short.** One or two checks are said
+  on two lines each; from three, each is one line (its sign, its name, the
+  start of its sentence where there is room, its way), opened as any
+  other: the page under them is what one came for.
+- **What gives way first is said**, never left to the box the browser
+  squeezes. On a line with a name and a detail, the detail is cut before
+  the name loses a letter. A menu whose answer doesn't fit its line says
+  it whole under it. What is chosen is never read only in part.
+- **The shell doesn't move.** The page under the bars never bounces past
+  its ends (`overscroll-behavior: none`, on every device). A state that
+  comes and goes on a bar (changed, a trial) stands after the field, so
+  the field keeps its place. What is pressed doesn't move while what is
+  around it fills in: buttons before a list that grows, never after it.
 - **What a page does is at its foot, in sight** however long the page is:
   the line saying what will be made, the way out, then the one primary
   button, last. A button that can't be pressed yet says why beside it, in
@@ -175,8 +224,20 @@ them out.
 
 - **Button**: primary is the accent with accent-ink text; secondary is a
   tone, surface-muted, with no outline; one that stays pressed is raise.
-  One primary per area. Hover is a step up; disabled is 45 % opacity. A
+  One primary per area. Under the pointer a quiet button takes the veil
+  (a primary one brightens a little); disabled is 45 % opacity. A
   button at work shows the two pixels (below), not a wheel.
+- **Words that act** are one of three, drawn once in `base.css`:
+  - **a way**: words that go somewhere, in the accent, their sign last
+    (`→` another page, `↓` lower on this one; `›` at a line's end says it
+    opens here). What they are about is said before them in the hint's
+    colour: "The fit proposes the neck's angle for this bridge", then
+    "The fit →";
+  - **a word that shows more of the same, here** ("More", "Show all"): the
+    soft text, weight 500;
+  - **a command among others** ("Rename", "Duplicate"): a button, a tone.
+  A way and a word take a line under the pointer, none at rest. No bare
+  word is a command, and no component draws a link of its own.
 - **Field**: a well, the page's ground with a strong line, 34 px tall;
   focus is the accent's line. Units sit outside, in secondary text. An
   empty field's placeholder is the value it stands for, faint.
@@ -199,20 +260,44 @@ them out.
   marks) are as wide as they are said in the language shown, step aside
   for one another, and stay whole inside the drawing's frame; what is out
   of the frame is not named at its edge.
+- **A word in a drawing is never under 9 px on the screen.** A drawing is
+  laid out in its own units and scaled to its place: in a narrow column
+  its words shrink with it. Under the width where they would be 9 px, the
+  drawing keeps its picture and its words and numbers are written under
+  it as text (a legend, each with the sign it has in the drawing; numbers
+  in a small table in the drawing's order), where they wrap, never
+  collide, and read in any language.
 - **Chip**: round, 12 px, 600; chosen, it is raise.
+- **A box to tick** is drawn as a field is (a 16 px well; ticked, the
+  accent with a check), never left to the browser.
+- **A state on a line** (To buy, Ordered, Done): a small chip, its dot in
+  the state's tone, its words in the text's colour.
 - **The top bar** is a line of text with one well in it, the search: the
   places, the open thing's name and its version are text, what is current a
-  tone.
+  tone. At the well's left, where one is (the place, the open thing, its
+  version); at its right, the state of the work and what is done with it
+  (changed, save, undo, where it is kept).
 - **Table**: dense, header in secondary 12 px over a strong line, rows on
   quiet lines, numbers right-aligned and mono, group rows in soft text.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
 - **A check's line**: its sign, its name, its sentence, and the way to its
-  place at the end. Shut, two lines at most; opened, the whole of it. Never
-  one line cut after a few words: the sentence is the check.
+  place at the end. Shut, two lines at most; opened, the whole of it. A
+  check alone is never one line cut after a few words: the sentence is the
+  check (three or more at a page's head are a line each: "Pages"). **Its
+  sign is one**, everywhere it is said: a filled disc in its tone, `!` to
+  look at, `✕` wrong, `i` to know; on the page, on a card, in a review,
+  in the list of all of them.
+- **A ring of progress says one thing**: how much is done, green once
+  nothing is left. No second code in it (a check's colour, a badge); what
+  else is true of the step is said beside it, by its own sign.
 - **A setting is a row**: its name and a line saying what it does on the
   left, its control on the right. An app's settings are one dialog.
-- **Dialog / popup**: over a 45 % black veil, elevated, near the top, one
-  clear way out (Escape, Back, a click outside).
+- **Dialog**: what asks before anything else goes on (settings, a
+  confirmation, an import). Over a 45 % black veil, elevated, near the
+  top, one clear way out (Escape, Back, a click outside).
+- **The shared popup of choices** has no veil: it opens beside what it
+  changes, which stays in sight and is seen changing; Escape or its cross
+  shuts it.
 
 ## Which control
 
@@ -225,6 +310,7 @@ The same kind of question takes the same control, in every app.
 | 2 to 5 answers that fit on one row | A segment |
 | More answers, or each wants a picture or a line of words | Cards; many of them, the shared popup, opened by a line |
 | One name among plain names, in a dense form or a table's filter (a category, a store, a unit) | The browser's own menu, drawn as a field |
+| Several things of a list, each taken or left, nothing done until a button is pressed | Boxes to tick |
 | A number, a length, a name | A field, its unit outside it |
 | Something done, not chosen | A button that says what it does |
 
@@ -233,7 +319,10 @@ The same kind of question takes the same control, in every app.
 - **The browser's own menu is for plain names only.** A choice that makes
   the thing itself (a shape, a part, a material) shows what is chosen: a
   segment, cards or the popup. On a phone the menu is the phone's own
-  picker, which is why it is kept.
+  picker, which is why it is kept. Its closed line can't wrap: an answer
+  that doesn't fit is said whole under it.
+- A box to tick never acts at once (that is a switch), and is never alone
+  for a yes or no (that is a segment or a switch).
 
 ## Kilroy in the interface
 
@@ -291,7 +380,10 @@ right of the drawing, never behind it (the hands are open shapes).
   a line (picture, name, detail) opens it. No per-screen dropdown styles.
 - **Try before you choose.** Hovering or clicking a choice previews it;
   "Choose it" keeps it, Back or Escape lets it go. A preview writes
-  nothing and leaves no undo entry.
+  nothing and leaves no undo entry. What choosing it would change is said
+  beside the choices in a wide popup, at its foot in a narrow one (there
+  a line each from three), its two buttons over that list; the choices
+  keep a whole row in sight.
 - **Every change goes through the store**: undoable, listed, and a change
   that changes nothing is none.
 - **Problems are said where they are**: a check's sign beside the item it
@@ -332,4 +424,12 @@ language; a colour typed outside the tokens; a number not in
 mono; the accent on something that doesn't act; a line of the accent on
 what is only chosen; an outline on what is not a field; a size, a height or
 a radius off the scale; a title not in the title face; a wheel that spins;
-a status told by colour alone; Kilroy beside something to read or to do.
+a status told by colour alone; Kilroy beside something to read or to do;
+a hover that looks chosen; a line of text longer than the measure; the
+accent down every line of a list, or a whole sentence in it; red on what
+is only to do; a word in a drawing too small to read; more than one line
+pinned over a page, or a popup's foot that leaves a strip to what is
+chosen among; a name cut while a detail beside it is whole; a menu's
+answer cut by its box; something that jumps when a state appears; a link
+or a tick box drawn by a component, not by `base.css`; two grids on one
+page.
