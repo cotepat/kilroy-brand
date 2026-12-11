@@ -69,7 +69,6 @@ where there is nothing else to see.
 | `--color-accent` | `#f5a524` | `#b86e00` | what acts (KGF's; each app its own) |
 | `--color-accent-ink` | `#1a1206` | `#ffffff` | text on the accent (likewise) |
 | `--color-accent-line` | accent at 55 % | accent at 55 % | the keyboard's focus |
-| `--color-accent-soft` | accent at 12 % | accent at 12 % | no use in a new piece (kept until the apps are off it) |
 | `--color-success` | `#4ade80` | `#1f8a4c` | ok |
 | `--color-warn` | `#ff8a52` | `#c2500f` | warning |
 | `--color-danger` | `#ff5d6c` | `#c62f3d` | error, destructive |

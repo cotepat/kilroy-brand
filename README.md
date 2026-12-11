@@ -34,9 +34,8 @@ and commit `dist/` with them. Never edit `dist/` or `hub/` by hand.
   the spacing as `--kilroy-*` variables. Light on `:root`, dark on
   `:root.dark` or `:root[data-theme="dark"]`.
 - `products/<id>.css`: `--kilroy-accent`, `--kilroy-accent-ink` (text on
-  it), `--kilroy-accent-line` (the keyboard's focus) and
-  `--kilroy-accent-soft` (no use in a new piece: kept until the apps are off
-  it) for one product (`kilroy`, `kfp`, `kgf`, `ats`).
+  it) and `--kilroy-accent-line` (the keyboard's focus) for one product
+  (`kilroy`, `kfp`, `kgf`, `ats`).
 - `tokens.json`, `tokens.mjs`: the same values for scripts.
 - `logos/<id>/`: `mark.svg` and `lockup.svg` (the drawing with "Kilroy" under
   it) in `currentColor` with the product's colour on the two pixels, plus

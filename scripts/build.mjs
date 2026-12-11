@@ -48,11 +48,11 @@ ${vars(T.color.dark)}
 }
 `);
 for (const [id, p] of Object.entries(T.products)) {
-  // the accent, its text, a line of it (55 %: the keyboard's focus) and a
-  // wash of it (12 %: no use in a new piece, kept until the apps are off it)
+  // the accent, its text and a line of it (55 %: the keyboard's focus); what
+  // is chosen is a tone, --kilroy-raise, never a wash of the accent (16, 23)
   const tones = (hex, ink) => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return `--kilroy-accent: ${hex}; --kilroy-accent-ink: ${ink}; --kilroy-accent-soft: rgba(${r}, ${g}, ${b}, 0.12); --kilroy-accent-line: rgba(${r}, ${g}, ${b}, 0.55);`;
+    return `--kilroy-accent: ${hex}; --kilroy-accent-ink: ${ink}; --kilroy-accent-line: rgba(${r}, ${g}, ${b}, 0.55);`;
   };
   write(`dist/products/${id}.css`, `/* Generated: the colour of ${p.name} (${p.status}). */
 :root { ${tones(p.accent.light, p['accent-ink'].light)} }

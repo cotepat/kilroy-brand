@@ -21,8 +21,8 @@ to them yet.
     This replaces "what is selected is a wash and a line of the accent"
     (KGF decision 163's rule): with the line on every chosen thing nothing
     read as chosen, and Guitares' amber sat beside the warning's orange.
-    `--kilroy-accent-soft` has no use in a new piece; it stays until the
-    apps are off it.
+    `--kilroy-accent-soft` had no use in a new piece and left once the
+    apps were off it (23).
 17. **A line is earned** (owner): around a field one types in, and between
     two panels of the same tone. A group of buttons is a plate of one tone,
     a secondary button a tone, a name that opens a menu text with its
@@ -50,6 +50,11 @@ to them yet.
     apps"). The drawing stays mute; the voice has one place, his panel, and
     only when spoken to; he says he is an AI. `guide/voice.md`. "Kilroy"
     now names the house and its assistant both.
+23. **The accent's wash leaves the hub** (owner: "fais la phase D aussi",
+    the last step of KGF's look plan). No app reads `--kilroy-accent-soft`
+    any more (KGF moved off it with its decisions 572 to 582; the other apps
+    never read it), so the products' sheets no longer give it: what is
+    chosen is `--kilroy-raise` (16).
 
 ## 2026-12-08
 
