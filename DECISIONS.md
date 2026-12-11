@@ -3,6 +3,37 @@
 Newest first. "Owner" means the owner decided it; "proposed" is waiting on the
 owner and is not a rule yet.
 
+## 2026-12-11
+
+After a fresh pass on the studio's UI (KGF decisions 587 and 588; the
+owner: "on veut un UI super slick et fonctionnel et ensuite on s'assure que
+les guidelines sont clairs et documente bien ce qu'on a"). The guide gains
+what the pass built and what he settled (v0.3.0).
+
+24. **Which control a question takes is one table** (owner, of three
+    ways shown: "Question ou énoncé"). Yes or no asked as a question is a
+    segment, No then Yes; on or off said as a statement or a setting is a
+    switch on its row; never an Off | On segment. This replaces "Switch for
+    yes or no", which the studio's questions never followed. **The
+    browser's own menu is kept for plain names** in a dense form or a
+    table's filter (owner: "Permis pour des noms simples"), never for a
+    choice that makes the thing itself. `guide/ui-style.md`, "Which
+    control".
+25. **One decimal sign, the point, in both languages, money too** (owner:
+    "Tout au point, dans les deux langues"): 6.35 mm; $1,234.50 in English,
+    1 234.50 $ in French; a number's thousands a space apart in French
+    (12 000 rpm), which follows from it.
+26. **How a page is put together is written** (from what the pass built,
+    Claude, on the owner's word): the section "Pages" (top to bottom, a
+    value one cell, nothing alone on a line, laid out in the width given,
+    nothing floating over content, what a page does at its foot in sight),
+    and in "Pieces" a check's line on two lines at most, a mark on a chosen
+    picture card, a find field over a long list that opens on what is
+    chosen, a setting as a row; a text put into the user's language whole;
+    a tooltip one short sentence; names laid over a drawing kept apart and
+    inside its frame; what is chosen about the chosen thing at a popup's
+    foot. "Checking" looks for each.
+
 ## 2026-12-10
 
 After a review of the studio's look (KGF), each point shown as it is and as

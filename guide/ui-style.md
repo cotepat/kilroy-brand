@@ -24,9 +24,21 @@ where there is nothing else to see.
 - **A label may be a question** ("Which body?", "A belly cut?"), and the
   app says of itself what is so ("Kept · in this browser", "Nothing left on
   this step"). A sentence is written whole.
+- **A tooltip is one short sentence**: what the control does. How a tool
+  is used (its keys, what it holds to) is said by the tool once it is on,
+  in a line of its own, where it is read while working.
 - Lengths stored in mm and money in cents; formatted at display in the
   user's units, so one setting changes every screen.
+- **One decimal sign, the point, in both languages**: 6.35 mm, as a plan
+  and a machine write it. Money keeps it too, and only turns round with the
+  language: $1,234.50 in English, 1 234.50 $ in French (the sign after).
+  Thousands are a space apart in French, for any number (12 000 rpm): beside
+  a decimal point, a comma would read as the decimal sign.
 - Reply in the user's language; English and French both read naturally.
+  **A text is put into the user's language whole**, before anything cuts it
+  or joins it to another: a sentence half in one language reads worse than
+  one left alone. A name (a file's, a product's, what the user wrote) is
+  said as it is.
 
 ## Colour
 
@@ -127,6 +139,35 @@ screen that is mostly secondary grey has no hierarchy.
   buttons is a plate of one tone; a name that opens a menu is text with its
   chevron; a secondary button is a tone.
 
+## Pages
+
+How a page is put together, whatever it is about.
+
+- **A page reads from top to bottom, one thing after the other**: its
+  title (often the question it answers), what waits there, the few values
+  that matter most, then a line for each thing it holds, then its foot.
+  What is set once starts folded, saying what it holds.
+- **A value is one cell**: a line of words over a control of one height,
+  on a grid whose columns have a least width. The controls of a line of
+  cells stand on one line, so a label that takes two lines pushes its
+  neighbours' down to its foot. Nothing tall stands among them.
+- **Nothing sits alone on a line that could hold more.** A card, a picture
+  or a question that takes one cell of a wide grid has what goes with it
+  beside it: a page two-thirds empty beside one card is laid out wrong.
+- **A page lays itself out in the width it is given**, not the window's:
+  the same page is a wide page, a narrow column beside something else, and
+  a phone's screen. In a narrow place, words that repeat what stands beside
+  them give way to their sign (an arrow, an icon) and are kept for a screen
+  reader.
+- **What must stay in sight is part of the page**: its foot, a find field
+  over a long list, a section's title. **Nothing floats over a page's
+  content**: a button laid over a corner covers something sooner or later.
+  A way that is only needed once the page is scrolled goes into the foot.
+- **What a page does is at its foot, in sight** however long the page is:
+  the line saying what will be made, the way out, then the one primary
+  button, last. A button that can't be pressed yet says why beside it, in
+  words, with the way to what is missing.
+
 ## Pieces
 
 Shared pieces live in one `base.css`; a component's own style only lays
@@ -143,8 +184,21 @@ them out.
   ground is the page's, with no line; the answer chosen is raise. Answers
   that would wrap are cards. **Tabs** are drawn the same.
 - **Cards (picks)** for more answers, or when each needs a picture or a
-  line of description; the one chosen is raise. **Switch** for yes or no,
-  always one row with its label; on, it is the accent.
+  line of description; the one chosen is raise. **Switch** for what is on
+  or off, always one row with its label; on, it is the accent. Which of
+  them a question takes is in "Which control", below.
+- **A chosen card with a picture carries a mark** as well as the tone (a ✓
+  on a round of the text's colour, at its corner): a tone alone is lost on
+  a picture.
+- **A long list in a popup** (more than a dozen): a find field at its top
+  that stays in sight while the list scrolls and looks in every word a card
+  shows; the popup opens on the one chosen, in sight; Escape empties the
+  field first, then closes. What is chosen about the chosen one (its
+  finish, its material) is held at the popup's foot, in sight too.
+- **Names laid over a drawing** (the parts named on a 3D view, a chart's
+  marks) are as wide as they are said in the language shown, step aside
+  for one another, and stay whole inside the drawing's frame; what is out
+  of the frame is not named at its edge.
 - **Chip**: round, 12 px, 600; chosen, it is raise.
 - **The top bar** is a line of text with one well in it, the search: the
   places, the open thing's name and its version are text, what is current a
@@ -152,8 +206,34 @@ them out.
 - **Table**: dense, header in secondary 12 px over a strong line, rows on
   quiet lines, numbers right-aligned and mono, group rows in soft text.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
+- **A check's line**: its sign, its name, its sentence, and the way to its
+  place at the end. Shut, two lines at most; opened, the whole of it. Never
+  one line cut after a few words: the sentence is the check.
+- **A setting is a row**: its name and a line saying what it does on the
+  left, its control on the right. An app's settings are one dialog.
 - **Dialog / popup**: over a 45 % black veil, elevated, near the top, one
   clear way out (Escape, Back, a click outside).
+
+## Which control
+
+The same kind of question takes the same control, in every app.
+
+| What is asked | Its control |
+| --- | --- |
+| Yes or no, asked as a question ("A pickguard?") | A segment, No then Yes: it reads as its neighbours with three answers do |
+| On or off, said as a statement or a setting ("Fanned frets", "Trackpad mode") | A switch on its row: the name on the left with a line saying what on does, the switch on the right |
+| 2 to 5 answers that fit on one row | A segment |
+| More answers, or each wants a picture or a line of words | Cards; many of them, the shared popup, opened by a line |
+| One name among plain names, in a dense form or a table's filter (a category, a store, a unit) | The browser's own menu, drawn as a field |
+| A number, a length, a name | A field, its unit outside it |
+| Something done, not chosen | A button that says what it does |
+
+- Never an Off | On segment, never a switch under a question. No comes
+  before Yes, whichever is the usual answer.
+- **The browser's own menu is for plain names only.** A choice that makes
+  the thing itself (a shape, a part, a material) shows what is chosen: a
+  segment, cards or the popup. On a phone the menu is the phone's own
+  picker, which is why it is kept.
 
 ## Kilroy in the interface
 
@@ -243,8 +323,12 @@ follows the rules above.
 
 ## Checking
 
-Judge every screen in both themes, in a headless screenshot, at the size
-it is used. Look for: a colour typed outside the tokens; a number not in
+Judge every screen in both themes and in each language, in a headless
+screenshot, at the sizes it is used: the wide page and the narrowest column
+it is given day to day. Look for: a sentence cut after a few words; a thing
+alone on a line that could hold more; a button floating over something; a
+list that opens with what is chosen out of sight; a text half in another
+language; a colour typed outside the tokens; a number not in
 mono; the accent on something that doesn't act; a line of the accent on
 what is only chosen; an outline on what is not a field; a size, a height or
 a radius off the scale; a title not in the title face; a wheel that spins;
