@@ -73,6 +73,37 @@ seeing them (v0.4.0).
     the studio's popup never did, on purpose (what it changes stays in
     sight).
 
+After a fourth pass on the studio's UI, the same day (KGF decision 596; the
+owner: "un UI super slick et fonctionnel, puis des UI guidelines claires
+pour toutes mes apps", then "vas-y, construis tout A et B, et C aussi" and
+"prends les décisions sur les choses en suspens"). The guide gains what it
+built. Written from the studio as it is, by Claude on the owner's word; his
+to confirm on seeing them. Not tagged: a tag and the studio's pin wait for
+his word.
+
+36. **A secondary button reads its ground**, as a chip and a card do
+    (decision 33's `--chip-ground`): a card sets it for what it holds. A
+    card to pick has no outline.
+37. **An answer is a word or two; its sentence stands under the control.**
+    Two to four answers that each want a sentence are a segment of their
+    names. A question with one answer is said, not asked.
+38. **Many boxes to tick on a bar are behind one button** that says how
+    many are ticked, never a row of chips that wraps.
+39. **A count is a sentence written whole**, one for one and one for many,
+    so every language has it in its own order.
+40. **Mono is for what reads as a number**, value by value, in a column
+    that holds both; a status said anywhere carries its sign.
+41. **Columns are filled by section**; what holds nothing here is one line
+    that names it.
+42. **A page keeps its place when its layout changes**, and another thing
+    opened keeps the kind of place. A split that can be dragged has a grip.
+43. **Escape shuts one thing at a time**, the innermost first.
+44. **The veil and the measure become the hub's tokens at its next tag**
+    (`--kilroy-hover`, `--kilroy-measure`; Claude's choice among what was
+    left open, the owner's to confirm): a second app will need both, and a
+    value the guide gives without a token is typed again somewhere. Not
+    built in this pass: no token changed, since the tag is his to ask for.
+
 ## 2026-12-10
 
 After a review of the studio's look (KGF), each point shown as it is and as
@@ -184,7 +215,8 @@ to them yet.
 - **The veil and the measure as the hub's tokens** (`--kilroy-hover`,
   `--kilroy-measure`, in `tokens/tokens.json` and `dist/`): today they
   are the studio's own, in its `theme.css`, and the guide gives their
-  values (decisions 27 and 29, v0.4.0).
+  values (decisions 27 and 29, v0.4.0). Decision 44 says yes, at the next
+  tag; the owner's to confirm, then to build.
 
 - **How the apps pin the hub**: to a tag (`#v0.1.0`), so a change here
   reaches an app only when it upgrades; `dist/` committed, so an app never

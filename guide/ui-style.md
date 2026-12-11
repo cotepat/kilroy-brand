@@ -39,6 +39,14 @@ where there is nothing else to see.
   or joins it to another: a sentence half in one language reads worse than
   one left alone. A name (a file's, a product's, what the user wrote) is
   said as it is.
+- **A count is a sentence written whole**, one for one and one for many
+  ("1 value differs"; "12 values differ, on 5 rows"; "The same as now"
+  when there is none): never a number glued to words kept apart, which no
+  other language can put in order. What a count already says is not said
+  again (one value is on one row).
+- **A name is a word or two; what it means is a sentence beside it.** An
+  answer's name fits its button ("Kerfed"); what choosing it means is said
+  once it is chosen, under the control.
 
 ## Colour
 
@@ -110,10 +118,11 @@ Tinted backgrounds (hints, check badges) are the status colour mixed at
 **Text that is read is primary or soft**; secondary is for what helps. A
 screen that is mostly secondary grey has no hierarchy.
 
-**A ground is known to what stands on it.** A chip or a card that is a
-choice stands a tone off its ground: muted on a page, the surface's on a
-popup or a card that is already muted (one variable the ground sets,
-`--chip-ground`), so a choice never melts into what it lies on.
+**A ground is known to what stands on it.** A chip, a card that is a
+choice or a secondary button stands a tone off its ground: muted on a
+page, the surface's on a popup or a card that is already muted (one
+variable the ground sets, `--chip-ground`; a card sets it for what it
+holds), so nothing to press melts into what it lies on.
 
 ## Type
 
@@ -188,6 +197,23 @@ How a page is put together, whatever it is about.
   a phone's screen. In a narrow place, words that repeat what stands beside
   them give way to their sign (an arrow, an icon) and are kept for a screen
   reader.
+- **Columns are filled by section.** On a wide page a section stays whole
+  in its column, and its title is never left alone at a column's foot;
+  three short sections stand side by side, not one after the other down a
+  page two-thirds empty.
+- **What isn't there is one line.** The things of a list that hold nothing
+  here (a layer with nothing drawn, a part not used) are one line that
+  names them, opened on a click; what is in use, open or just pointed at
+  is always in sight. A pane with nothing chosen says so only when there
+  is something to choose.
+- **A page keeps its place when its layout changes** (two columns to
+  three, a window made narrow, a phone turned): what was last touched, if
+  it is in sight, else what is read at the page's top, is where it was
+  once the layout has settled. **Another thing opened keeps the kind of
+  place**: the same step of the next model, not a row only the first one
+  had.
+- **A split that can be dragged has a grip**, and keeps where it was put
+  in this browser; what is on either side fits itself again.
 - **What must stay in sight is part of the page**: its foot, a find field
   over a long list, a section's title. **Nothing floats over a page's
   content**: a button laid over a corner covers something sooner or later.
@@ -223,7 +249,9 @@ Shared pieces live in one `base.css`; a component's own style only lays
 them out.
 
 - **Button**: primary is the accent with accent-ink text; secondary is a
-  tone, surface-muted, with no outline; one that stays pressed is raise.
+  tone with no outline, the tone its ground asks (`--chip-ground`:
+  surface-muted on a page, the surface's on a card or a popup that is
+  muted already); one that stays pressed is raise.
   One primary per area. Under the pointer a quiet button takes the veil
   (a primary one brightens a little); disabled is 45 % opacity. A
   button at work shows the two pixels (below), not a wheel.
@@ -243,9 +271,13 @@ them out.
   empty field's placeholder is the value it stands for, faint.
 - **Segmented control** for 2–5 exclusive answers that fit on one row: its
   ground is the page's, with no line; the answer chosen is raise. Answers
-  that would wrap are cards. **Tabs** are drawn the same.
+  that would wrap are cards. An answer is a word or two; the sentence
+  that says what the chosen one means stands under the segment, at the
+  measure. A segment is as wide as its answers, at the left of its cell,
+  never stretched across it. **Tabs** are drawn the same.
 - **Cards (picks)** for more answers, or when each needs a picture or a
-  line of description; the one chosen is raise. **Switch** for what is on
+  line of description; a card is a tone off its ground, with no outline;
+  the one chosen is raise. **Switch** for what is on
   or off, always one row with its label; on, it is the accent. Which of
   them a question takes is in "Which control", below.
 - **A chosen card with a picture carries a mark** as well as the tone (a ✓
@@ -279,7 +311,14 @@ them out.
   (changed, save, undo, where it is kept).
 - **Table**: dense, header in secondary 12 px over a strong line, rows on
   quiet lines, numbers right-aligned and mono, group rows in soft text.
+  In a column that holds numbers and words alike, each value is judged by
+  what it reads as: "50.2 mm" is mono, "Walnut" and a count said in words
+  are not. A table's head is one line (its title, its find field, how
+  many, the way out); its filters scroll with it.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
+  A status said anywhere else (a sentence in a popover, a flag on a
+  table's line) carries the same sign before its words; a note that is
+  only read, inside a card, is plain text, not a block in a block.
 - **A check's line**: its sign, its name, its sentence, and the way to its
   place at the end. Shut, two lines at most; opened, the whole of it. A
   check alone is never one line cut after a few words: the sentence is the
@@ -308,9 +347,11 @@ The same kind of question takes the same control, in every app.
 | Yes or no, asked as a question ("A pickguard?") | A segment, No then Yes: it reads as its neighbours with three answers do |
 | On or off, said as a statement or a setting ("Fanned frets", "Trackpad mode") | A switch on its row: the name on the left with a line saying what on does, the switch on the right |
 | 2 to 5 answers that fit on one row | A segment |
+| 2 to 4 answers that each want a sentence | A segment of their names, the chosen one's sentence under it |
+| One answer only, here (nothing else can be chosen) | Said, not asked: its name and its sentence, nothing to press |
 | More answers, or each wants a picture or a line of words | Cards; many of them, the shared popup, opened by a line |
 | One name among plain names, in a dense form or a table's filter (a category, a store, a unit) | The browser's own menu, drawn as a field |
-| Several things of a list, each taken or left, nothing done until a button is pressed | Boxes to tick |
+| Several things of a list, each taken or left, nothing done until a button is pressed | Boxes to tick; on a bar, behind one button that says how many are ticked ("What they hold · 7 of 9"), never a row of chips that wraps |
 | A number, a length, a name | A field, its unit outside it |
 | Something done, not chosen | A button that says what it does |
 
@@ -391,7 +432,8 @@ right of the drawing, never behind it (the hands are open shapes).
   still open.
 - **Go to** (⌘K or `/`) finds any value, item or check by name.
 - **Keyboard first** for frequent moves; every shortcut also has a visible
-  control.
+  control. **Escape shuts one thing at a time**, the innermost first: a
+  menu, then the card it came from, then the screen.
 - Fast feedback over spinners: show a rough result at once, the exact one
   when ready.
 - Long panels get a strip of their section names; a section's title stays
@@ -432,4 +474,8 @@ pinned over a page, or a popup's foot that leaves a strip to what is
 chosen among; a name cut while a detail beside it is whole; a menu's
 answer cut by its box; something that jumps when a state appears; a link
 or a tick box drawn by a component, not by `base.css`; two grids on one
-page.
+page; a button or a card the tone of its ground; a count glued from
+pieces, or a sentence half translated; a question with one answer; an
+answer's sentence inside its button; a row of chips that wraps on a bar; a
+section's title alone at a column's foot; a page that loses its place when
+its layout changes; Escape that shuts everything at once.
