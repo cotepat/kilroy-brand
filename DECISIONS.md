@@ -223,7 +223,7 @@ After a seventh pass on the studio's UI, the same day (KGF decision 622;
 the owner, on its critique: "construit tout"). Twenty-six points: most were
 the studio not holding a rule already written here, seven asked for a rule
 of their own (63 to 69). Written from the studio as it is, by Claude on the
-owner's word; his to confirm on seeing them.
+owner's word; his to confirm on seeing them (v0.6.0).
 
 63. **A figure and its unit never part**: one piece on a line; a unit that
     is a word stands outside the mono, a unit of measure inside it.
