@@ -1,7 +1,7 @@
 # UI style
 
-The look and feel shared by all my apps. Derived from the studio's
-"Night shift" (KGF decision 163), written to fit any app. An app may add tokens
+The look and feel shared by all my apps. Derived from the studio's "Night
+shift" (KGF decision 163), written to fit any app. An app may add tokens
 and pieces of its own; it does not change these. The assistant's voice is
 in [voice.md](voice.md).
 
@@ -24,7 +24,8 @@ where there is nothing else to see.
 - **A label may be a question** ("Which body?", "A belly cut?"), and the
   app says of itself what is so ("Kept · in this browser", "Nothing left on
   this step"). A sentence is written whole.
-- **A tooltip is one short sentence**: what the control does. How a tool
+- **A tooltip is one short sentence** (under 160 characters): what the
+  control does. How a tool
   is used (its keys, what it holds to) is said by the tool once it is on,
   in a line of its own, where it is read while working.
 - Lengths stored in mm and money in cents; formatted at display in the
@@ -47,6 +48,10 @@ where there is nothing else to see.
   the other on its card. **Putting a text into another language has a
   budget**: a text the app has no words for is left as written after a
   set number of tries, never worked on while the page stands still.
+  **One text, one translation**: a text has one in the other language,
+  wherever it stands; a word that is two things in the other language (a
+  body's "Back", « Dos », and a nut's "Its back", « Son arrière ») is two
+  texts in the app's.
 - **French punctuation is Québec's**: no space before « ? », « ! » and
   « ; », one before a colon (« Quel chevalet? », « Manche : érable »). A
   ratio or a time keeps its colon closed (16:1).
@@ -54,7 +59,9 @@ where there is nothing else to see.
   ("1 value differs"; "12 values differ, on 5 rows"; "The same as now"
   when there is none): never a number glued to words kept apart, which no
   other language can put in order. What a count already says is not said
-  again (one value is on one row).
+  again (one value is on one row). **A count of checks says what they
+  are**: "1 check fails" apart from "2 checks to look at", never one word
+  for both.
 - **A name is a word or two; what it means is a sentence beside it.** An
   answer's name fits its button ("Kerfed"); what choosing it means is said
   once it is chosen, under the control.
@@ -105,9 +112,11 @@ where there is nothing else to see.
   accent: only the few words that go somewhere are. One item of a menu is
   never in the accent to set it apart; a line over it does that.
 - **Status colours**: success green, warning orange, failure red, info
-  blue. A status is always **told by a sign too** (`✓ ! ✕`), never colour
-  alone. **Red is for what is wrong**: what is only still to do (a part to
-  buy, a step to decide) is the warning's tone or none.
+  blue. A status is always **told by a sign too**, never colour alone: one
+  sign everywhere it is said, a filled disc in its tone, `✓` ok, `!` to
+  look at, `✕` wrong, `i` to know (its letter 600, as a check's). **Red is
+  for what is wrong**: what is only still to do (a part to buy, a step to
+  decide) is the warning's tone or none.
 - **A state said on every line of a list is its dot**: the dot in the
   state's tone (hollow while it is on its way), its words in the text's
   colour. Twenty lines of red words read as twenty errors.
@@ -150,8 +159,11 @@ holds), so nothing to press melts into what it lies on.
 ## Type
 
 - **Geist** for words, **Geist Mono** for numbers (from their npm
-  packages, not a CDN). Every number a user reads or types is mono with
-  tabular figures: values, measurements, money, counts, versions.
+  packages, not a CDN). **Every number read on its own or typed is mono**,
+  with tabular figures: a value, a measurement, money, a count, a version,
+  a table's cell, a field. **A number inside a sentence stays in the text
+  face**, and so does a word in a drawing (its figures and their units
+  mono, as on the page).
   **In the mono, only the figure and its unit**: a dot between two
   figures, a percent sign after a rate, a word, stand outside it, since
   its space is a digit wide ("5  %", "0°  ·  2.65 mm"). **A figure is
@@ -160,7 +172,10 @@ holds), so nothing to press melts into what it lies on.
   typed. **A figure and its unit never part**: they are one piece on a
   line ("42 g" never ends one line with "42" and starts the next with
   "g"); a unit that is a word ("1 set") stands outside the mono, a unit
-  of measure inside it. **One value, one precision on a screen**: a
+  of measure inside it; **in a sentence too**, the space between them
+  never breaks. **A name is never cut at its hyphen** ("EL-03/04" wraps
+  before it, never after "EL-"): a name's hyphens don't break. **One
+  value, one precision on a screen**: a
   value said in a summary, a sheet or a status line is said as its field
   says it ("46.63 mm" in both, never "46.6" beside "46.63"); a weight is
   written one way everywhere (grams under a kilo, kilos to two decimals
@@ -183,8 +198,10 @@ holds), so nothing to press melts into what it lies on.
 
   (A condensed face reads a size smaller: 18 and 28 in the title face stand
   where a regular face would be 15 and 24. A keycap or a badge's figure may
-  be 11 px.)
-- Weights 400, 500, 600; 700 only for a total.
+  be 11 px. On a phone a field's text is 16 px: under it, the phone zooms
+  in on the field when it is touched.)
+- Weights 400, 500, 600; 700 only for a total. A sign's letter, a mark, a
+  number are 600.
 - **A sentence keeps the measure**: a line of text that is read (a hint, a
   check's sentence, a why, an empty state) is at most 80 characters
   (`--measure: 80ch`), however wide its page. On a wide page the columns
@@ -194,7 +211,9 @@ holds), so nothing to press melts into what it lies on.
 
 ## Space and shape
 
-- Spacing on an 8 px grid: 8, 16, 24, 32 (4 and 12 inside dense pieces).
+- **Between pieces, an 8 px grid**: sections, cards and a grid's columns
+  stand 8, 16, 24 or 32 px apart. Inside a piece (a field, a hint, a row, a
+  chip) its padding is its own, set once in `base.css`.
 - **Three control heights** (`--kilroy-control-sm`, `-md`, `-lg`): 28 px in
   a toolbar and for a chip; 34 px for a field and a button; 40 px at a
   page's foot and for anything on a phone.
@@ -202,9 +221,14 @@ holds), so nothing to press melts into what it lies on.
   inside a control (a segment's answer, a tool on its plate); 8 px for a
   control and a row; 12 px for a card, a panel, a popup. Full round for
   chips and switches.
-- A size, a height or a radius is a token, as a colour is.
+- A size, a height or a radius is a token, as a colour is. **An app may
+  name its tokens its own way** (the studio's `--radius-small` and
+  `--radius-medium` for `-control` and `-card`), set once in its
+  `theme.css` from the hub's values.
 - **Depth by tone, not shadow**: bg → surface → surface-muted → raise. A
-  shadow (`--shadow-elevated`) only on what floats: popups, dialogs, menus.
+  shadow only on what floats (a popup, a dialog, a menu, a frosted bar
+  over a view), and a shadow is a token (`--shadow-elevated`; an app may
+  have one more for what floats highest), never typed.
 - **A line is earned.** It goes around a field one types in, and between
   two panels of the same tone. Nothing else has an outline: a group of
   buttons is a plate of one tone; a name that opens a menu is text with its
@@ -350,16 +374,16 @@ them out.
   focus is the accent's line. **Its unit is in the well, straight after
   the value**, in secondary text and the value's face ("6.35 mm" reads as
   one thing, however wide the well); what the value is exactly in the
-  other unit follows in grey when the well has room for it whole
-  ("25.4 mm = 1 in"), else it stays beside the label. Money's sign is
-  where the language writes it: before the value in English, after it in
-  French ("12.50 $"). A short well in a list of settings has its unit at
-  its end. The unit is not read twice by a screen reader: the label names
-  it. An empty field's placeholder is the value it stands for, faint, with
-  its unit. **Under a field, a short sentence says what it is; an
-  explanation waits behind "Why"**: a long one (two lines and more in a
-  narrow column) is shown while the page still asks to be decided, or once
-  its Why is open, so a page already decided reads short.
+  other unit follows in grey when the well has room for it whole ("25.4 mm
+  = 1 in"), else it stays beside the label. Money's sign is where the
+  language writes it: before the value in English, after it in French
+  ("12.50 $"). A short well in a list of settings has its unit at its end.
+  The unit is not read twice by a screen reader: the label names it. An
+  empty field's placeholder is the value it stands for, faint, with its
+  unit. **Under a field, a short sentence says what it is; an explanation
+  waits behind "Why"**: a long one (over 90 characters, two lines and more
+  in a narrow column) is shown while the page still asks to be decided, or
+  once its Why is open, so a page already decided reads short.
 - **Segmented control** for 2–5 exclusive answers that fit on one row: its
   ground is the page's, with no line; the answer chosen is raise. Answers
   that would wrap are cards. An answer is a word or two; the sentence
@@ -384,8 +408,10 @@ them out.
 - **A picture shows the thing at a size it can be read.** A thing far
   longer than it is thick (a rod, a strip) whole in a small picture is a
   hairline: it is pictured by an end, the one that holds more, the rest
-  running out of the picture. Sentences on cards two or three a row are
-  never cut: fewer cards a row.
+  running out of the picture. **A picture is a drawing, never a block of
+  colour**: lines a hair apart (a carved top's contour lines) are a few
+  of them on a small picture, evenly taken. Sentences on cards two or
+  three a row are never cut: fewer cards a row.
 - **An icon is from a known set, unchanged, or the word.** One set's grid
   and line for the whole app (Lucide's 24 px, 2 px rounded), drawn in the
   text's colour; where no icon says the thing at a glance, its word.
@@ -400,9 +426,10 @@ them out.
   own way.
 - **A long list in a popup** (more than a dozen): a find field first, the
   popup's width, any filter (the makers' chips) under it; it stays in
-  sight while the list scrolls and looks in every word a card shows; the popup opens on the one chosen, in sight; Escape empties the
-  field first, then closes. What is chosen about the chosen one (its
-  finish, its material) is held at the popup's foot, in sight too.
+  sight while the list scrolls and looks in every word a card shows; the
+  popup opens on the one chosen, in sight; Escape empties the field first,
+  then closes. What is chosen about the chosen one (its finish, its
+  material) is held at the popup's foot, in sight too.
 - **Names laid over a drawing** (the parts named on a 3D view, a chart's
   marks) are as wide as they are said in the language shown, step aside
   for one another, and stay whole inside the drawing's frame; what is out
@@ -417,8 +444,6 @@ them out.
 - **Chip**: round, 12 px, 600; chosen, it is raise.
 - **A box to tick** is drawn as a field is (a 16 px well; ticked, the
   accent with a check), never left to the browser.
-- **A state on a line** (To buy, Ordered, Done): a small chip, its dot in
-  the state's tone, its words in the text's colour.
 - **The top bar** is a line of text with one well in it, the search: the
   places, the open thing's name and its version are text, what is current a
   tone. At the well's left, where one is (the place, the open thing, its
@@ -442,17 +467,18 @@ them out.
   title, Close and the one said loud; then the search, the order and "⋯".
 - **An error is said where the thing was done**: a file refused, in the
   place it was dropped; a value refused, under its field.
-- **Hint**: a tinted block for info, warning, or failure, with its sign.
-  A status said anywhere else (a sentence in a popover, a flag on a
-  table's line) carries the same sign before its words; a note that is
-  only read, inside a card, is plain text, not a block in a block.
+- **Hint**: a tinted block for info, warning, or failure, its sign
+  ("Colour") on its first line. `base.css` draws it for every hint, so
+  none tells its status by its tint alone. A status said anywhere else (a
+  sentence in a popover, a flag on a table's line) carries the same sign
+  before its words; a note that is only read, inside a card, is plain
+  text, not a block in a block.
 - **A check's line**: its sign, its name, its sentence, and the way to its
   place at the end. Shut, two lines at most; opened, the whole of it. A
   check alone is never one line cut after a few words: the sentence is the
   check (three or more at a page's head are a line each: "Pages"). **Its
-  sign is one**, everywhere it is said: a filled disc in its tone, `!` to
-  look at, `✕` wrong, `i` to know; on the page, on a card, in a review,
-  in the list of all of them.
+  sign is the status's** ("Colour"), everywhere it is said: on the page,
+  on a card, in a review, in the list of all of them.
 - **A ring of progress says one thing**: how much is done, green once
   nothing is left. No second code in it (a check's colour, a badge); what
   else is true of the step is said beside it, by its own sign.
@@ -521,7 +547,8 @@ of the screen:
 (`logos/<id>/pixels.svg`, its two squares classed `a` and `b`):
 
 - blinking in turn, something is at work: a busy button, a panel loading.
-  They stand where a spinning wheel would;
+  They stand where a spinning wheel would, and where a count is still
+  being worked out, never its zero ("✓ 0" while the checks run);
 - still, something changed and is not saved as a version yet;
 - in the assistant's panel they are its presence ([voice.md](voice.md)).
 
@@ -582,9 +609,6 @@ right of the drawing, never behind it (the hands are open shapes).
 Where an app has a good reason to differ, these are allowed; anything else
 follows the rules above.
 
-- **A number inside a sentence** stays in the text face; mono is for
-  values read out on their own (a value, a stat, a table cell) and for
-  fields.
 - **A drawing sheet** (a plan, a sketch, a technical drawing) may stay dark
   in both themes, so light lines read the same everywhere. Its colours are
   a set of `--sheet-*` tokens of its own, still never typed in a component.
@@ -629,4 +653,8 @@ foot; thousands a digit apart in the mono, a dot or a percent sign in it,
 a rate with four decimals; an emoji; a hairline in a picture; a total
 that leaves a part out unsaid; controls that end at different edges down
 a settings page; three buttons on every line of a list; one name said
-two ways in two places.
+two ways in two places; a hint without its sign; a figure parted from its
+unit in a sentence, or a name cut at its hyphen; a count of checks that
+doesn't say whether they fail; a zero for what is still being counted;
+one text translated two ways; a drawing's words in the mono; a block of
+colour where a picture's lines would be.

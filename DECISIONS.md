@@ -1,7 +1,50 @@
 # Decisions
 
-Newest first. "Owner" means the owner decided it; "proposed" is waiting on the
-owner and is not a rule yet.
+Newest day first; within a day, the passes in the order they came. "Owner"
+means the owner decided it; "proposed" is waiting on the owner and is not a
+rule yet.
+
+## 2026-12-12
+
+After an eighth pass on the studio's UI (KGF decision 630), the guide read
+against the studio's docs and code, rule by rule (KGF decision 633; the
+owner, on the list: "Tout"). Fourteen points: rules the studio built and the
+guide lacked, rules the guide said two or three ways, figures one said and
+the other didn't, and this file's own slips. Written from the studio as it
+is, by Claude on the owner's word; his to confirm on seeing them (v0.6.0).
+
+71. **What the eighth pass built is for every app**: one text has one
+    translation, a word that is two things in the other language being two
+    texts; a figure and its unit never part in a sentence either; a name is
+    never cut at its hyphen; a count of checks says what they are ("1
+    check fails", "2 checks to look at"); a count still being worked out
+    shows the two pixels, never its zero; a drawing's words are in the text
+    face; a small picture is a drawing, never a block of colour.
+72. **A status's signs are said once**, in "Colour": a filled disc in its
+    tone, `✓` ok, `!` to look at, `✕` wrong, `i` to know; a hint and a
+    check's line point there. They were given three ways (`✓ ! ✕`, "its
+    sign", `! ✕ i`). **A hint's sign is drawn by `base.css`**, so none
+    tells its status by its tint alone (the studio had 79 warnings and
+    failures without one). A sign's letter is 600, as the check's disc;
+    700 stays a total's.
+73. **A rule written twice is written once**: a number in a sentence
+    stays in the text face is said in "Type" with the rule it qualifies,
+    no longer as an exception; a state on a line of a list is its dot
+    ("Colour"), the piece "A state on a line" (a chip with its dot) gone,
+    which said it another way.
+74. **What the studio holds, said as it holds**: the 8 px grid is between
+    pieces, a piece's padding its own (no app's pieces were on the grid
+    inside); a shadow is a token on what floats, an app having one more
+    for what floats highest (the guide named one; the studio has two); an
+    app may name its tokens its own way, set once from the hub's values
+    (the studio's radii).
+75. **Figures the studio holds, given**: a tooltip under 160 characters; a
+    field's explanation behind "Why" from 90 characters; a field's text
+    16 px on a phone (KGF decision 175: under it, the phone zooms in).
+76. **This file put right**: row 27 credited the hover's tone to 16 (it
+    was KGF decision 572) and names `--veil-hover` beside `--color-hover`;
+    the fourth pass's rows (36 to 44) stood under the fifth's head, after
+    it, and the 2026-12-11 passes now come in the order they came.
 
 ## 2026-12-11
 
@@ -40,11 +83,11 @@ UI", then "vas-y, construis tout"). The guide gains what it built. Written
 from the studio as it is, by Claude on the owner's word; his to confirm on
 seeing them (v0.4.0).
 
-27. **What is pointed at is a veil, never the chosen tone.** Decision 16
-    gave a hover the chosen tone, `--color-raise`: in a list, the row under
-    the pointer read as chosen. A hover is now the text's colour at 4 %
-    over whatever is there (`--color-hover`, worn as a background image),
-    so "Three states" are four. `guide/ui-style.md`, "Colour".
+27. **What is pointed at is a veil, never the chosen tone.** KGF decision
+    572 gave a hover the chosen tone, `--color-raise`: in a list, the row
+    under the pointer read as chosen. A hover is now the text's colour at
+    4 % (`--color-hover`) over whatever is there, worn as a background
+    image (`--veil-hover`), so "Three states" are four. `guide/ui-style.md`, "Colour".
 28. **The accent once, the rest quiet; red only for what is wrong.** An
     action or a state said on every line of a list is quiet (the accent
     under the pointer, a state's colour on its dot); a sentence is never in
@@ -80,44 +123,70 @@ pour toutes mes apps", then "vas-y, construis tout A et B, et C aussi" and
 built. Written from the studio as it is, by Claude on the owner's word; his
 to confirm on seeing them (v0.5.0).
 
-After a seventh pass on the studio's UI, the same day (KGF decision 622;
-the owner, on its critique: "construit tout"). Twenty-six points: most were
-the studio not holding a rule already written here, seven asked for a rule
-of their own (63 to 69). Written from the studio as it is, by Claude on the
-owner's word; his to confirm on seeing them.
+36. **A secondary button reads its ground**, as a chip and a card do
+    (decision 33's `--chip-ground`): a card sets it for what it holds. A
+    card to pick has no outline.
+37. **An answer is a word or two; its sentence stands under the control.**
+    Two to four answers that each want a sentence are a segment of their
+    names. A question with one answer is said, not asked.
+38. **Many boxes to tick on a bar are behind one button** that says how
+    many are ticked, never a row of chips that wraps.
+39. **A count is a sentence written whole**, one for one and one for many,
+    so every language has it in its own order.
+40. **Mono is for what reads as a number**, value by value, in a column
+    that holds both; a status said anywhere carries its sign.
+41. **Columns are filled by section**; what holds nothing here is one line
+    that names it.
+42. **A page keeps its place when its layout changes**, and another thing
+    opened keeps the kind of place. A split that can be dragged has a grip.
+43. **Escape shuts one thing at a time**, the innermost first.
+44. **The veil and the measure become the hub's tokens at its next tag**
+    (`--kilroy-hover`, `--kilroy-measure`; Claude's choice among what was
+    left open, the owner's to confirm): a second app will need both, and a
+    value the guide gives without a token is typed again somewhere. Not
+    built in this pass: no token changed, since the tag is his to ask for.
 
-63. **A figure and its unit never part**: one piece on a line; a unit that
-    is a word stands outside the mono, a unit of measure inside it.
-64. **One value, one precision on a screen**: a value is said as its field
-    says it wherever it stands; a weight is written one way, by one
-    formatter; an angle shows two decimals at most.
-65. **A list opens on what is chosen, whole**: whole lines, the chosen
-    item in sight entire; a list scrolls itself, never the page.
-66. **Nothing says it is done of what isn't there**: a step with nothing
-    to set on this kind of thing says so, never "Nothing left" in green; a
-    note about something missing only when something is.
-67. **What scrolls says so at its edge**: a bar wider than its screen
-    fades where more of it is; a status line lets its labels go before its
-    figures, measured.
-68. **A card's title takes no tag that says nothing more**: what
-    qualifies it is a sentence under it.
-69. **A choice of many answers, each with its sentence, is answers, not a
-    menu**, when it makes the thing itself: as wide as the line, cards
-    where they don't hold, the chosen one's sentence under them.
-70. **Rules already written, said more closely** (none new): a row's
-    tools that come with the pointer come with the keyboard's focus too
-    and stand on the chosen row where there is no pointer; a finish shown
-    as a swatch shows the material under it, never an empty box; a name
-    the app gives (an example it comes with) is said in the language
-    shown while it keeps that name.
+After a fifth pass on the studio's UI, the same day (KGF decision 599; the
+owner, on its critique: "vas-y pour tout, A, B et C"). The guide gains what
+it built, as rules for every app. Written from the studio as it is, by
+Claude on the owner's word; his to confirm on seeing them (v0.5.0).
+
+45. **A field's unit is in its well, straight after the value**; the same
+    value in the other unit follows in grey when it fits; money's sign is
+    where the language writes it. The guide said "units sit outside": on
+    the label's line the unit was a page's width from its number.
+46. **A find field finds what is shown**, in the language shown, accents
+    and capitals aside, and still by the other language's name; one helper
+    for every find field of an app.
+47. **What the user wrote is never translated, a tooltip included, and
+    translating has a budget**: a text the app has no words for is left as
+    written after a set number of tries (a long note held the studio still
+    for over a minute in French).
+48. **French punctuation is Québec's**: no space before ? ! ;, one before
+    a colon.
+49. **A popup lays itself out by its own width**, covers a narrow column
+    from its top, and has two cards a row before one.
+50. **The details of what is selected follow the list**; their commands
+    are one loud, one quiet and "⋯", the thing's own menu. What is open
+    says so and offers no Open.
+51. **A step with nothing to set yet is dimmed and walked past** by Back
+    and Next.
+52. **What a page still wants becomes a warning only after a try**; the
+    button pressed with something missing goes to it.
+53. **A short sentence under a field says what it is; an explanation waits
+    behind "Why"**, shown while the page asks to be decided.
+54. **What takes away on every line is grey until pointed at**; an error
+    is said where the thing was done.
+55. **A view the app framed is framed again when its window changes
+    size**, until the user moves it. A message that comes and goes has
+    room kept for it under a list.
 
 After a sixth pass on the studio's UI, the same day (KGF decision 602; the
 owner, on its critique: "construit tout"). Thirty-one points: twenty-five
 were the studio not holding a rule already written here, six asked for a
 rule of their own (56 to 61), none turned one round. Written from the
 studio as it is, by Claude on the owner's word; his to confirm on seeing
-them (v0.5.0). (Listed here before the fifth pass's 45 to 55, which it
-follows.)
+them (v0.5.0).
 
 56. **A separator never starts a line.** A line of items between dots that
     wraps breaks before an item; the dot is the item's, in its own
@@ -150,64 +219,36 @@ follows.)
     another sentence: the one it quoted now stands under a check that has
     the way.
 
-After a fifth pass on the studio's UI, the same day (KGF decision 599; the
-owner, on its critique: "vas-y pour tout, A, B et C"). The guide gains what
-it built, as rules for every app. Written from the studio as it is, by
-Claude on the owner's word; his to confirm on seeing them (v0.5.0).
-(Listed here after the fourth pass's 36 to 44, which it follows.)
+After a seventh pass on the studio's UI, the same day (KGF decision 622;
+the owner, on its critique: "construit tout"). Twenty-six points: most were
+the studio not holding a rule already written here, seven asked for a rule
+of their own (63 to 69). Written from the studio as it is, by Claude on the
+owner's word; his to confirm on seeing them.
 
-45. **A field's unit is in its well, straight after the value**; the same
-    value in the other unit follows in grey when it fits; money's sign is
-    where the language writes it. The guide said "units sit outside": on
-    the label's line the unit was a page's width from its number.
-46. **A find field finds what is shown**, in the language shown, accents
-    and capitals aside, and still by the other language's name; one helper
-    for every find field of an app.
-47. **What the user wrote is never translated, a tooltip included, and
-    translating has a budget**: a text the app has no words for is left as
-    written after a set number of tries (a long note held the studio still
-    for over a minute in French).
-48. **French punctuation is Québec's**: no space before ? ! ;, one before
-    a colon.
-49. **A popup lays itself out by its own width**, covers a narrow column
-    from its top, and has two cards a row before one.
-50. **The details of what is selected follow the list**; their commands
-    are one loud, one quiet and "⋯", the thing's own menu. What is open
-    says so and offers no Open.
-51. **A step with nothing to set yet is dimmed and walked past** by Back
-    and Next.
-52. **What a page still wants becomes a warning only after a try**; the
-    button pressed with something missing goes to it.
-53. **A short sentence under a field says what it is; an explanation waits
-    behind "Why"**, shown while the page asks to be decided.
-54. **What takes away on every line is grey until pointed at**; an error
-    is said where the thing was done.
-55. **A view the app framed is framed again when its window changes
-    size**, until the user moves it. A message that comes and goes has
-    room kept for it under a list.
-
-36. **A secondary button reads its ground**, as a chip and a card do
-    (decision 33's `--chip-ground`): a card sets it for what it holds. A
-    card to pick has no outline.
-37. **An answer is a word or two; its sentence stands under the control.**
-    Two to four answers that each want a sentence are a segment of their
-    names. A question with one answer is said, not asked.
-38. **Many boxes to tick on a bar are behind one button** that says how
-    many are ticked, never a row of chips that wraps.
-39. **A count is a sentence written whole**, one for one and one for many,
-    so every language has it in its own order.
-40. **Mono is for what reads as a number**, value by value, in a column
-    that holds both; a status said anywhere carries its sign.
-41. **Columns are filled by section**; what holds nothing here is one line
-    that names it.
-42. **A page keeps its place when its layout changes**, and another thing
-    opened keeps the kind of place. A split that can be dragged has a grip.
-43. **Escape shuts one thing at a time**, the innermost first.
-44. **The veil and the measure become the hub's tokens at its next tag**
-    (`--kilroy-hover`, `--kilroy-measure`; Claude's choice among what was
-    left open, the owner's to confirm): a second app will need both, and a
-    value the guide gives without a token is typed again somewhere. Not
-    built in this pass: no token changed, since the tag is his to ask for.
+63. **A figure and its unit never part**: one piece on a line; a unit that
+    is a word stands outside the mono, a unit of measure inside it.
+64. **One value, one precision on a screen**: a value is said as its field
+    says it wherever it stands; a weight is written one way, by one
+    formatter; an angle shows two decimals at most.
+65. **A list opens on what is chosen, whole**: whole lines, the chosen
+    item in sight entire; a list scrolls itself, never the page.
+66. **Nothing says it is done of what isn't there**: a step with nothing
+    to set on this kind of thing says so, never "Nothing left" in green; a
+    note about something missing only when something is.
+67. **What scrolls says so at its edge**: a bar wider than its screen
+    fades where more of it is; a status line lets its labels go before its
+    figures, measured.
+68. **A card's title takes no tag that says nothing more**: what
+    qualifies it is a sentence under it.
+69. **A choice of many answers, each with its sentence, is answers, not a
+    menu**, when it makes the thing itself: as wide as the line, cards
+    where they don't hold, the chosen one's sentence under them.
+70. **Rules already written, said more closely** (none new): a row's
+    tools that come with the pointer come with the keyboard's focus too
+    and stand on the chosen row where there is no pointer; a finish shown
+    as a swatch shows the material under it, never an empty box; a name
+    the app gives (an example it comes with) is said in the language
+    shown while it keeps that name.
 
 ## 2026-12-10
 
