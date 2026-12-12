@@ -81,6 +81,45 @@ built. Written from the studio as it is, by Claude on the owner's word; his
 to confirm on seeing them. Not tagged: a tag and the studio's pin wait for
 his word.
 
+After a sixth pass on the studio's UI, the same day (KGF decision 602; the
+owner, on its critique: "construit tout"). Thirty-one points: twenty-five
+were the studio not holding a rule already written here, six asked for a
+rule of their own (56 to 61), none turned one round. Written from the
+studio as it is, by Claude on the owner's word; his to confirm on seeing
+them. Not tagged: a tag and the studio's pin wait for his word. (Listed
+here before the fifth pass's 45 to 55, which it follows.)
+
+56. **A separator never starts a line.** A line of items between dots that
+    wraps breaks before an item; the dot is the item's, in its own
+    padding.
+57. **One sign at a line's end**: the way's arrow, or the caret, never
+    both. What a press does to the card it is on is a quiet button, not
+    the accent's text.
+58. **A thing is said once on a page**: one way to the same place (a
+    check's way is its own), a section not named as the field it holds, a
+    count not said twice.
+59. **A question of two short answers is one line in a column**, the
+    question then its answers at the line's end; what an answer opens is
+    indented under a rule. On a wide page laid out in cells it stands over
+    its answers as a field's name does.
+60. **In the mono, only the figure and its unit**: a dot, a percent sign,
+    a word stand outside it. French thousands are a thin no-break space.
+    A figure is shown as finely as it is read (a percent to one decimal),
+    the data keeping what it holds.
+61. **An icon is from a known set, unchanged, or the word; never an
+    emoji.**
+62. **Rules already written, said more closely** (none new): what gives
+    way is measured, and at a page's foot Back becomes its arrow, then
+    the second button its short word; a line of a list says one thing to
+    do, the rest behind "⋯", and a phone's screen has two rows of head at
+    most; a popup's find field comes first, the popup's width; a settings
+    page's controls share one right edge; a thing far longer than thick is
+    pictured by an end; a figure that leaves something out says so where
+    it is shown; a name the app gives is said in the language shown
+    wherever it stands. The way's example under "Words that act" is
+    another sentence: the one it quoted now stands under a check that has
+    the way.
+
 After a fifth pass on the studio's UI, the same day (KGF decision 599; the
 owner, on its critique: "vas-y pour tout, A, B et C"). The guide gains what
 it built, as rules for every app. Written from the studio as it is, by

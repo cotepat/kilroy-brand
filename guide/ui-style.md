@@ -33,13 +33,18 @@ where there is nothing else to see.
   and a machine write it. Money keeps it too, and only turns round with the
   language: $1,234.50 in English, 1 234.50 $ in French (the sign after).
   Thousands are a space apart in French, for any number (12 000 rpm): beside
-  a decimal point, a comma would read as the decimal sign.
+  a decimal point, a comma would read as the decimal sign. That space is
+  the thin one that never breaks (U+202F): in the mono a whole space is a
+  digit wide, and "1 200" reads as two numbers.
 - Reply in the user's language; English and French both read naturally.
   **A text is put into the user's language whole**, before anything cuts it
   or joins it to another: a sentence half in one language reads worse than
   one left alone. A name (a file's, a product's, what the user wrote) is
   said as it is, **wherever it is shown**: a note of the user's in a
-  tooltip is his words too. **Putting a text into another language has a
+  tooltip is his words too. **A name the app gives** (a shape, a preset it
+  comes with) **is said in the language shown wherever it stands**, a name
+  the user typed as written wherever it stands: never one in a list and
+  the other on its card. **Putting a text into another language has a
   budget**: a text the app has no words for is left as written after a
   set number of tries, never worked on while the page stands still.
 - **French punctuation is Québec's**: no space before « ? », « ! » and
@@ -53,6 +58,12 @@ where there is nothing else to see.
 - **A name is a word or two; what it means is a sentence beside it.** An
   answer's name fits its button ("Kerfed"); what choosing it means is said
   once it is chosen, under the control.
+- **A thing is said once on a page.** One way to the same place in a
+  page's body (a check's way is the check's own, and doesn't count); a
+  section is not named as the line or the field it holds ("Thickness"
+  over a field "Thickness": the field says where it is measured); a count
+  a tab already shows is not said again under the title where rows are
+  few.
 
 ## Colour
 
@@ -135,6 +146,11 @@ holds), so nothing to press melts into what it lies on.
 - **Geist** for words, **Geist Mono** for numbers (from their npm
   packages, not a CDN). Every number a user reads or types is mono with
   tabular figures: values, measurements, money, counts, versions.
+  **In the mono, only the figure and its unit**: a dot between two
+  figures, a percent sign after a rate, a word, stand outside it, since
+  its space is a digit wide ("5  %", "0°  ·  2.65 mm"). **A figure is
+  shown as finely as it is read**: a percent to one decimal, whatever the
+  data holds, which is kept until another is typed.
 - **Titles are in Barlow Semi Condensed 600** (`--kilroy-font-title`, from
   `@fontsource/barlow-semi-condensed`): the narrow lettering of a machine's
   plate and of a technical drawing. Titles only: a page's title, the name of
@@ -243,7 +259,18 @@ How a page is put together, whatever it is about.
 - **What gives way first is said**, never left to the box the browser
   squeezes. On a line with a name and a detail, the detail is cut before
   the name loses a letter. A menu whose answer doesn't fit its line says
-  it whole under it. What is chosen is never read only in part.
+  it whole under it. What is chosen is never read only in part. **It is
+  measured, not counted**: whether a line fits depends on the column, the
+  language and the words, so the page lays the line out and looks. At a
+  page's foot the buttons keep their words' width and never shrink; when
+  they pass the column, Back becomes its arrow (its name kept for a
+  screen reader), then the second button its short word ("Skip for now",
+  "Skip"); the primary one is never touched. A placeholder too long for
+  its field ends with its dots.
+- **A separator never starts a line.** A line of items between dots that
+  wraps breaks before an item, never leaving « · » at a line's start:
+  each dot is drawn in its item's own left padding and the line's start
+  is clipped.
 - **The shell doesn't move.** The page under the bars never bounces past
   its ends (`overscroll-behavior: none`, on every device). A state that
   comes and goes on a bar (changed, a trial) stands after the field, so
@@ -283,13 +310,17 @@ them out.
   - **a way**: words that go somewhere, in the accent, their sign last
     (`→` another page, `↓` lower on this one; `›` at a line's end says it
     opens here). What they are about is said before them in the hint's
-    colour: "The fit proposes the neck's angle for this bridge", then
-    "The fit →";
+    colour: "It sets the strings' spacing", then "The fit →";
   - **a word that shows more of the same, here** ("More", "Show all"): the
     soft text, weight 500;
   - **a command among others** ("Rename", "Duplicate"): a button, a tone.
   A way and a word take a line under the pointer, none at rest. No bare
   word is a command, and no component draws a link of its own.
+  **One sign at a line's end**: a line with a way ends with the way's
+  arrow, a line that only opens with its caret, never both. **What a
+  press does to the card it is on** ("Preview" on a proposal that is one
+  button) is drawn as a quiet button on the card, not as the accent's
+  text: it goes nowhere.
 - **Field**: a well, the page's ground with a strong line, 34 px tall;
   focus is the accent's line. **Its unit is in the well, straight after
   the value**, in secondary text and the value's face ("6.35 mm" reads as
@@ -309,7 +340,14 @@ them out.
   that would wrap are cards. An answer is a word or two; the sentence
   that says what the chosen one means stands under the segment, at the
   measure. A segment is as wide as its answers, at the left of its cell,
-  never stretched across it. **Tabs** are drawn the same.
+  never stretched across it. **Tabs** are drawn the same. **A question
+  of two short answers is one line in a column** (yes or no, bolt-on or
+  set): the question in the text's own weight, its answers at the line's
+  end, the same wherever such a question stands on the page; **what an
+  answer opens comes under it, indented under a rule**, so it reads as
+  the answer's and not the page's. On a wide page laid out in cells a
+  question stands over its answers as a field's name over its well, what
+  it opens in the cells beside it.
 - **Cards (picks)** for more answers, or when each needs a picture or a
   line of description; a card is a tone off its ground, with no outline;
   the one chosen is raise. **Switch** for what is on
@@ -318,15 +356,26 @@ them out.
 - **A chosen card with a picture carries a mark** as well as the tone (a ✓
   on a round of the text's colour, at its corner): a tone alone is lost on
   a picture.
+- **A picture shows the thing at a size it can be read.** A thing far
+  longer than it is thick (a rod, a strip) whole in a small picture is a
+  hairline: it is pictured by an end, the one that holds more, the rest
+  running out of the picture. Sentences on cards two or three a row are
+  never cut: fewer cards a row.
+- **An icon is from a known set, unchanged, or the word.** One set's grid
+  and line for the whole app (Lucide's 24 px, 2 px rounded), drawn in the
+  text's colour; where no icon says the thing at a glance, its word.
+  **Never an emoji**: each system draws it its own way, in its own
+  colours, and in none of the app's. A sign of the text itself (✓, ✕, →)
+  is a letter.
 - **A find field finds what is shown.** Every word typed is looked for in
   the text as the page shows it, in the language shown, capitals and
   accents aside (« meca » finds « Mécaniques »), and still in the name as
   the other language writes it, for who knows a thing by that name. Every
   find field of an app reads through one helper; none matches a text its
   own way.
-- **A long list in a popup** (more than a dozen): a find field at its top
-  that stays in sight while the list scrolls and looks in every word a card
-  shows; the popup opens on the one chosen, in sight; Escape empties the
+- **A long list in a popup** (more than a dozen): a find field first, the
+  popup's width, any filter (the makers' chips) under it; it stays in
+  sight while the list scrolls and looks in every word a card shows; the popup opens on the one chosen, in sight; Escape empties the
   field first, then closes. What is chosen about the chosen one (its
   finish, its material) is held at the popup's foot, in sight too.
 - **Names laid over a drawing** (the parts named on a 3D view, a chart's
@@ -361,6 +410,11 @@ them out.
   or the keyboard: red is for what is wrong, and a column of red reads as
   a column of faults. The one command that takes the whole thing away,
   last and apart in a menu, may be red at rest.
+- **A line of a list says one thing to do; the rest is behind "⋯"**, the
+  same menu a card has, a line that can't be done saying why: three or
+  four buttons on every line down a column are a wall of them. **On a
+  phone a screen's head is two rows at most before what it lists**: its
+  title, Close and the one said loud; then the search, the order and "⋯".
 - **An error is said where the thing was done**: a file refused, in the
   place it was dropped; a value refused, under its field.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
@@ -378,7 +432,10 @@ them out.
   nothing is left. No second code in it (a check's colour, a badge); what
   else is true of the step is said beside it, by its own sign.
 - **A setting is a row**: its name and a line saying what it does on the
-  left, its control on the right. An app's settings are one dialog.
+  left, its control on the right. An app's settings are one dialog. **The
+  controls of a page share one right edge**, on every tab: what stands
+  beside a control only sometimes (the way back to a default) stands
+  before it and holds no room when it isn't there.
 - **Dialog**: what asks before anything else goes on (settings, a
   confirmation, an import). Over a 45 % black veil, elevated, near the
   top, one clear way out (Escape, Back, a click outside).
@@ -477,7 +534,11 @@ right of the drawing, never behind it (the hands are open shapes).
   that changes nothing is none.
 - **Problems are said where they are**: a check's sign beside the item it
   concerns, its sentence under the item's name, and a list of what is
-  still open.
+  still open. **A figure that leaves something out says so where it is
+  shown**: a total short of a piece (a weight whose body has no density)
+  carries the warning's sign beside the figure, not only in the panel
+  behind it. **Something still at work is the two pixels**, never a bare
+  "…".
 - **Go to** (⌘K or `/`) finds any value, item or check by name.
 - **Keyboard first** for frequent moves; every shortcut also has a visible
   control. **Escape shuts one thing at a time**, the innermost first: a
@@ -534,4 +595,12 @@ its field, or a page's width away from its number; a find field that
 doesn't find a word on the screen; a popup laid out by the window's width;
 a warning on a page nobody has tried yet; Next that leads through an empty
 page; a column of red words; an error said far from what caused it; a
-note of the user's put into another language; a view cut by its window.
+note of the user's put into another language; a view cut by its window;
+a line that starts with a separator; two signs at a line's end; the same
+way twice on a page, or a section named as the field it holds; one kind
+of question laid out two ways on a page; a button's name cut at a page's
+foot; thousands a digit apart in the mono, a dot or a percent sign in it,
+a rate with four decimals; an emoji; a hairline in a picture; a total
+that leaves a part out unsaid; controls that end at different edges down
+a settings page; three buttons on every line of a list; one name said
+two ways in two places.
