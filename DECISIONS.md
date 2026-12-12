@@ -81,6 +81,43 @@ built. Written from the studio as it is, by Claude on the owner's word; his
 to confirm on seeing them. Not tagged: a tag and the studio's pin wait for
 his word.
 
+After a fifth pass on the studio's UI, the same day (KGF decision 599; the
+owner, on its critique: "vas-y pour tout, A, B et C"). The guide gains what
+it built, as rules for every app. Written from the studio as it is, by
+Claude on the owner's word; his to confirm on seeing them. Not tagged: a
+tag and the studio's pin wait for his word. (Listed here after the fourth
+pass's 36 to 44, which it follows.)
+
+45. **A field's unit is in its well, straight after the value**; the same
+    value in the other unit follows in grey when it fits; money's sign is
+    where the language writes it. The guide said "units sit outside": on
+    the label's line the unit was a page's width from its number.
+46. **A find field finds what is shown**, in the language shown, accents
+    and capitals aside, and still by the other language's name; one helper
+    for every find field of an app.
+47. **What the user wrote is never translated, a tooltip included, and
+    translating has a budget**: a text the app has no words for is left as
+    written after a set number of tries (a long note held the studio still
+    for over a minute in French).
+48. **French punctuation is Québec's**: no space before ? ! ;, one before
+    a colon.
+49. **A popup lays itself out by its own width**, covers a narrow column
+    from its top, and has two cards a row before one.
+50. **The details of what is selected follow the list**; their commands
+    are one loud, one quiet and "⋯", the thing's own menu. What is open
+    says so and offers no Open.
+51. **A step with nothing to set yet is dimmed and walked past** by Back
+    and Next.
+52. **What a page still wants becomes a warning only after a try**; the
+    button pressed with something missing goes to it.
+53. **A short sentence under a field says what it is; an explanation waits
+    behind "Why"**, shown while the page asks to be decided.
+54. **What takes away on every line is grey until pointed at**; an error
+    is said where the thing was done.
+55. **A view the app framed is framed again when its window changes
+    size**, until the user moves it. A message that comes and goes has
+    room kept for it under a list.
+
 36. **A secondary button reads its ground**, as a chip and a card do
     (decision 33's `--chip-ground`): a card sets it for what it holds. A
     card to pick has no outline.

@@ -38,7 +38,13 @@ where there is nothing else to see.
   **A text is put into the user's language whole**, before anything cuts it
   or joins it to another: a sentence half in one language reads worse than
   one left alone. A name (a file's, a product's, what the user wrote) is
-  said as it is.
+  said as it is, **wherever it is shown**: a note of the user's in a
+  tooltip is his words too. **Putting a text into another language has a
+  budget**: a text the app has no words for is left as written after a
+  set number of tries, never worked on while the page stands still.
+- **French punctuation is Québec's**: no space before « ? », « ! » and
+  « ; », one before a colon (« Quel chevalet? », « Manche : érable »). A
+  ratio or a time keeps its colon closed (16:1).
 - **A count is a sentence written whole**, one for one and one for many
   ("1 value differs"; "12 values differ, on 5 rows"; "The same as now"
   when there is none): never a number glued to words kept apart, which no
@@ -196,7 +202,9 @@ How a page is put together, whatever it is about.
   the same page is a wide page, a narrow column beside something else, and
   a phone's screen. In a narrow place, words that repeat what stands beside
   them give way to their sign (an arrow, an icon) and are kept for a screen
-  reader.
+  reader. **So does a popup**: it asks its own width (a container query),
+  never the window's; in a narrow column it covers the column from its
+  top, with one head, and its cards are two a row before they are one.
 - **Columns are filled by section.** On a wide page a section stays whole
   in its column, and its title is never left alone at a column's foot;
   three short sections stand side by side, not one after the other down a
@@ -218,6 +226,9 @@ How a page is put together, whatever it is about.
   over a long list, a section's title. **Nothing floats over a page's
   content**: a button laid over a corner covers something sooner or later.
   A way that is only needed once the page is scrolled goes into the foot.
+  A message that comes and goes (what was just done, with its Undo) has
+  room kept for it under the list: a list's last lines are never read
+  under it.
 - **What is pinned has a budget**: one line saying where one is, a
   section's title, the foot. A page's head (its title, its answer, its
   buttons, what waits) scrolls away with the page; once its title has
@@ -240,8 +251,21 @@ How a page is put together, whatever it is about.
   around it fills in: buttons before a list that grows, never after it.
 - **What a page does is at its foot, in sight** however long the page is:
   the line saying what will be made, the way out, then the one primary
-  button, last. A button that can't be pressed yet says why beside it, in
-  words, with the way to what is missing.
+  button, last. **What it still wants is said plainly, and becomes a
+  warning only after a try**: the button stays pressable once the rest is
+  chosen, and pressed with something missing it goes to it (the name's
+  field takes the focus) and the sentence turns to a warning. Nothing
+  warns a page that was only just opened.
+- **A step with nothing to set yet is walked past.** In a list of steps
+  one goes through, a step that holds nothing for this kind of thing stays
+  in the list, dimmed, saying so; Back and Next go by it, never through an
+  empty page.
+- **The details of what is selected follow the list.** A pane that says
+  everything about the one selected shows what is selected in the list in
+  sight, never something left from another list. Its commands are one
+  said loud, one more beside it, and "⋯" for the rest: the same menu the
+  thing has in the list. What is open says so ("Open now") and offers no
+  Open.
 
 ## Pieces
 
@@ -267,8 +291,19 @@ them out.
   A way and a word take a line under the pointer, none at rest. No bare
   word is a command, and no component draws a link of its own.
 - **Field**: a well, the page's ground with a strong line, 34 px tall;
-  focus is the accent's line. Units sit outside, in secondary text. An
-  empty field's placeholder is the value it stands for, faint.
+  focus is the accent's line. **Its unit is in the well, straight after
+  the value**, in secondary text and the value's face ("6.35 mm" reads as
+  one thing, however wide the well); what the value is exactly in the
+  other unit follows in grey when the well has room for it whole
+  ("25.4 mm = 1 in"), else it stays beside the label. Money's sign is
+  where the language writes it: before the value in English, after it in
+  French ("12.50 $"). A short well in a list of settings has its unit at
+  its end. The unit is not read twice by a screen reader: the label names
+  it. An empty field's placeholder is the value it stands for, faint, with
+  its unit. **Under a field, a short sentence says what it is; an
+  explanation waits behind "Why"**: a long one (two lines and more in a
+  narrow column) is shown while the page still asks to be decided, or once
+  its Why is open, so a page already decided reads short.
 - **Segmented control** for 2–5 exclusive answers that fit on one row: its
   ground is the page's, with no line; the answer chosen is raise. Answers
   that would wrap are cards. An answer is a word or two; the sentence
@@ -283,6 +318,12 @@ them out.
 - **A chosen card with a picture carries a mark** as well as the tone (a ✓
   on a round of the text's colour, at its corner): a tone alone is lost on
   a picture.
+- **A find field finds what is shown.** Every word typed is looked for in
+  the text as the page shows it, in the language shown, capitals and
+  accents aside (« meca » finds « Mécaniques »), and still in the name as
+  the other language writes it, for who knows a thing by that name. Every
+  find field of an app reads through one helper; none matches a text its
+  own way.
 - **A long list in a popup** (more than a dozen): a find field at its top
   that stays in sight while the list scrolls and looks in every word a card
   shows; the popup opens on the one chosen, in sight; Escape empties the
@@ -315,6 +356,13 @@ them out.
   what it reads as: "50.2 mm" is mono, "Walnut" and a count said in words
   are not. A table's head is one line (its title, its find field, how
   many, the way out); its filters scroll with it.
+- **What takes something away on every line of a list** (a version's
+  Delete) is plain grey, and takes the danger's colour under the pointer
+  or the keyboard: red is for what is wrong, and a column of red reads as
+  a column of faults. The one command that takes the whole thing away,
+  last and apart in a menu, may be red at rest.
+- **An error is said where the thing was done**: a file refused, in the
+  place it was dropped; a value refused, under its field.
 - **Hint**: a tinted block for info, warning, or failure, with its sign.
   A status said anywhere else (a sentence in a popover, a flag on a
   table's line) carries the same sign before its words; a note that is
@@ -352,7 +400,7 @@ The same kind of question takes the same control, in every app.
 | More answers, or each wants a picture or a line of words | Cards; many of them, the shared popup, opened by a line |
 | One name among plain names, in a dense form or a table's filter (a category, a store, a unit) | The browser's own menu, drawn as a field |
 | Several things of a list, each taken or left, nothing done until a button is pressed | Boxes to tick; on a bar, behind one button that says how many are ticked ("What they hold · 7 of 9"), never a row of chips that wraps |
-| A number, a length, a name | A field, its unit outside it |
+| A number, a length, a name | A field, its unit in it, after the value |
 | Something done, not chosen | A button that says what it does |
 
 - Never an Off | On segment, never a switch under a question. No comes
@@ -436,6 +484,9 @@ right of the drawing, never behind it (the hands are open shapes).
   menu, then the card it came from, then the screen.
 - Fast feedback over spinners: show a rough result at once, the exact one
   when ready.
+- **A view framed stays framed when its window changes size**: a drawing
+  or a 3D view the app framed is framed again in the room it now has,
+  until the user moves it himself; then it is his.
 - Long panels get a strip of their section names; a section's title stays
   pinned while it is read.
 
@@ -478,4 +529,9 @@ page; a button or a card the tone of its ground; a count glued from
 pieces, or a sentence half translated; a question with one answer; an
 answer's sentence inside its button; a row of chips that wraps on a bar; a
 section's title alone at a column's foot; a page that loses its place when
-its layout changes; Escape that shuts everything at once.
+its layout changes; Escape that shuts everything at once; a unit outside
+its field, or a page's width away from its number; a find field that
+doesn't find a word on the screen; a popup laid out by the window's width;
+a warning on a page nobody has tried yet; Next that leads through an empty
+page; a column of red words; an error said far from what caused it; a
+note of the user's put into another language; a view cut by its window.
