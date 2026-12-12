@@ -63,7 +63,13 @@ where there is nothing else to see.
   section is not named as the line or the field it holds ("Thickness"
   over a field "Thickness": the field says where it is measured); a count
   a tab already shows is not said again under the title where rows are
-  few.
+  few. A card's title says what it is: no tag beside it that says nothing
+  more ("its placement", "result"); what qualifies a title is a sentence
+  under it.
+- **Nothing says it is done of what isn't there.** A step or a section
+  with nothing to set on this kind of thing says so ("Not yet on an
+  acoustic"), never "Nothing left" in the success's green; a note that
+  explains something missing comes only when something is.
 
 ## Colour
 
@@ -149,8 +155,16 @@ holds), so nothing to press melts into what it lies on.
   **In the mono, only the figure and its unit**: a dot between two
   figures, a percent sign after a rate, a word, stand outside it, since
   its space is a digit wide ("5  %", "0°  ·  2.65 mm"). **A figure is
-  shown as finely as it is read**: a percent to one decimal, whatever the
-  data holds, which is kept until another is typed.
+  shown as finely as it is read**: a percent to one decimal, an angle to
+  two at most, whatever the data holds, which is kept until another is
+  typed. **A figure and its unit never part**: they are one piece on a
+  line ("42 g" never ends one line with "42" and starts the next with
+  "g"); a unit that is a word ("1 set") stands outside the mono, a unit
+  of measure inside it. **One value, one precision on a screen**: a
+  value said in a summary, a sheet or a status line is said as its field
+  says it ("46.63 mm" in both, never "46.6" beside "46.63"); a weight is
+  written one way everywhere (grams under a kilo, kilos to two decimals
+  from one), by one formatter.
 - **Titles are in Barlow Semi Condensed 600** (`--kilroy-font-title`, from
   `@fontsource/barlow-semi-condensed`): the narrow lettering of a machine's
   plate and of a technical drawing. Titles only: a page's title, the name of
@@ -267,6 +281,17 @@ How a page is put together, whatever it is about.
   screen reader), then the second button its short word ("Skip for now",
   "Skip"); the primary one is never touched. A placeholder too long for
   its field ends with its dots.
+- **A list opens on what is chosen, whole.** A menu's list is a whole
+  number of lines high and opens scrolled by whole lines so the chosen
+  item shows entire, never cut at the list's foot. A list opened on one
+  of its items scrolls itself, never the page around it.
+- **What scrolls says so at its edge.** A bar wider than its screen fades
+  out on the side where more of it is; a status line that can't hold its
+  words lets its labels go before its figures, measured, the labels kept
+  for a screen reader. A row's tools that come with the pointer (its
+  target, its eye) come with the keyboard's focus too, and stand always
+  on the chosen row where there is no pointer (a phone, a touch screen),
+  never cutting the chosen row's words at a desk.
 - **A separator never starts a line.** A line of items between dots that
   wraps breaks before an item, never leaving « · » at a line's start:
   each dot is drawn in its item's own left padding and the line's start
@@ -453,6 +478,7 @@ The same kind of question takes the same control, in every app.
 | On or off, said as a statement or a setting ("Fanned frets", "Trackpad mode") | A switch on its row: the name on the left with a line saying what on does, the switch on the right |
 | 2 to 5 answers that fit on one row | A segment |
 | 2 to 4 answers that each want a sentence | A segment of their names, the chosen one's sentence under it |
+| More answers that each want a sentence, a choice of the thing itself (a string set's kind) | The same: their names as wide as the line allows, cards where they don't hold on one, the chosen one's sentence under them; never the browser's menu |
 | One answer only, here (nothing else can be chosen) | Said, not asked: its name and its sentence, nothing to press |
 | More answers, or each wants a picture or a line of words | Cards; many of them, the shared popup, opened by a line |
 | One name among plain names, in a dense form or a table's filter (a category, a store, a unit) | The browser's own menu, drawn as a field |

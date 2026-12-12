@@ -80,6 +80,37 @@ pour toutes mes apps", then "vas-y, construis tout A et B, et C aussi" and
 built. Written from the studio as it is, by Claude on the owner's word; his
 to confirm on seeing them (v0.5.0).
 
+After a seventh pass on the studio's UI, the same day (KGF decision 622;
+the owner, on its critique: "construit tout"). Twenty-six points: most were
+the studio not holding a rule already written here, seven asked for a rule
+of their own (63 to 69). Written from the studio as it is, by Claude on the
+owner's word; his to confirm on seeing them.
+
+63. **A figure and its unit never part**: one piece on a line; a unit that
+    is a word stands outside the mono, a unit of measure inside it.
+64. **One value, one precision on a screen**: a value is said as its field
+    says it wherever it stands; a weight is written one way, by one
+    formatter; an angle shows two decimals at most.
+65. **A list opens on what is chosen, whole**: whole lines, the chosen
+    item in sight entire; a list scrolls itself, never the page.
+66. **Nothing says it is done of what isn't there**: a step with nothing
+    to set on this kind of thing says so, never "Nothing left" in green; a
+    note about something missing only when something is.
+67. **What scrolls says so at its edge**: a bar wider than its screen
+    fades where more of it is; a status line lets its labels go before its
+    figures, measured.
+68. **A card's title takes no tag that says nothing more**: what
+    qualifies it is a sentence under it.
+69. **A choice of many answers, each with its sentence, is answers, not a
+    menu**, when it makes the thing itself: as wide as the line, cards
+    where they don't hold, the chosen one's sentence under them.
+70. **Rules already written, said more closely** (none new): a row's
+    tools that come with the pointer come with the keyboard's focus too
+    and stand on the chosen row where there is no pointer; a finish shown
+    as a swatch shows the material under it, never an empty box; a name
+    the app gives (an example it comes with) is said in the language
+    shown while it keeps that name.
+
 After a sixth pass on the studio's UI, the same day (KGF decision 602; the
 owner, on its critique: "construit tout"). Thirty-one points: twenty-five
 were the studio not holding a rule already written here, six asked for a
