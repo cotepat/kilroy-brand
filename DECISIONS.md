@@ -78,16 +78,15 @@ owner: "un UI super slick et fonctionnel, puis des UI guidelines claires
 pour toutes mes apps", then "vas-y, construis tout A et B, et C aussi" and
 "prends les décisions sur les choses en suspens"). The guide gains what it
 built. Written from the studio as it is, by Claude on the owner's word; his
-to confirm on seeing them. Not tagged: a tag and the studio's pin wait for
-his word.
+to confirm on seeing them (v0.5.0).
 
 After a sixth pass on the studio's UI, the same day (KGF decision 602; the
 owner, on its critique: "construit tout"). Thirty-one points: twenty-five
 were the studio not holding a rule already written here, six asked for a
 rule of their own (56 to 61), none turned one round. Written from the
 studio as it is, by Claude on the owner's word; his to confirm on seeing
-them. Not tagged: a tag and the studio's pin wait for his word. (Listed
-here before the fifth pass's 45 to 55, which it follows.)
+them (v0.5.0). (Listed here before the fifth pass's 45 to 55, which it
+follows.)
 
 56. **A separator never starts a line.** A line of items between dots that
     wraps breaks before an item; the dot is the item's, in its own
@@ -123,9 +122,8 @@ here before the fifth pass's 45 to 55, which it follows.)
 After a fifth pass on the studio's UI, the same day (KGF decision 599; the
 owner, on its critique: "vas-y pour tout, A, B et C"). The guide gains what
 it built, as rules for every app. Written from the studio as it is, by
-Claude on the owner's word; his to confirm on seeing them. Not tagged: a
-tag and the studio's pin wait for his word. (Listed here after the fourth
-pass's 36 to 44, which it follows.)
+Claude on the owner's word; his to confirm on seeing them (v0.5.0).
+(Listed here after the fourth pass's 36 to 44, which it follows.)
 
 45. **A field's unit is in its well, straight after the value**; the same
     value in the other unit follows in grey when it fits; money's sign is
@@ -292,7 +290,8 @@ to them yet.
   `--kilroy-measure`, in `tokens/tokens.json` and `dist/`): today they
   are the studio's own, in its `theme.css`, and the guide gives their
   values (decisions 27 and 29, v0.4.0). Decision 44 says yes, at the next
-  tag; the owner's to confirm, then to build.
+  tag; v0.5.0 is the guide alone, no token changed: the owner's to
+  confirm, then to build.
 
 - **How the apps pin the hub**: to a tag (`#v0.1.0`), so a change here
   reaches an app only when it upgrades; `dist/` committed, so an app never
